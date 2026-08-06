@@ -4,9 +4,10 @@ import { Card, CardContent, CardFooter } from "../ui/card";
 function AdminProductTile({
   product,
   setFormData,
-  setOpenCreateProductsDialog,
+  setOpenCreateProductsSheet,
   setCurrentEditedId,
   handleDelete,
+  setUploadedImageUrl,
 }) {
   return (
     <Card className="w-full max-w-sm mx-auto">
@@ -36,9 +37,10 @@ function AdminProductTile({
         <CardFooter className="flex justify-between items-center">
           <Button
             onClick={() => {
-              setOpenCreateProductsDialog(true);
+              setOpenCreateProductsSheet(true);
               setCurrentEditedId(product?._id);
               setFormData(product);
+              if (setUploadedImageUrl) setUploadedImageUrl(product?.image || "");
             }}
           >
             Edit

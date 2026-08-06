@@ -6,7 +6,7 @@ export default function AccountSecurity({ navigate }) {
   return (
     <div className="space-y-8">
       <div 
-        onClick={() => navigate("/shop/account", { state: { activeTab: 'orders' }})}
+        onClick={() => navigate("/account", { state: { activeTab: 'orders' }})}
         className="bg-white rounded-[3rem] p-10 shadow-[0_20px_50px_rgba(0,0,0,0.02)] border border-gray-50 group cursor-pointer hover:-translate-y-1 transition-all duration-500"
       >
         <div className="flex items-center justify-between">

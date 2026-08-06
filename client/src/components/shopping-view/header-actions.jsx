@@ -14,11 +14,11 @@ export default function HeaderActions({
   return (
     <div className="hidden lg:flex items-center gap-4 xl:gap-7">
       <button 
-        onClick={() => navigate('/shop/wishlist')}
+        onClick={() => navigate('/wishlist')}
         className="text-gray-600 hover:text-gray-900 transition-all duration-300 hover:scale-110 relative group"
       >
-        <Heart className={`w-5 h-5 ${wishlistItems?.items?.length > 0 ? "fill-[#A0522D] text-[#A0522D]" : "stroke-[1.4]"}`} />
-        <span className="absolute -top-1.5 -right-1.5 h-3.5 w-3.5 bg-[#A0522D] text-white text-[7px] font-bold rounded-full flex items-center justify-center border border-white">
+        <Heart className={`w-5 h-5 ${wishlistItems?.items?.length > 0 ? "fill-[#4f46e5] text-[#4f46e5]" : "stroke-[1.4]"}`} />
+        <span className="absolute -top-1.5 -right-1.5 h-3.5 w-3.5 bg-[#4f46e5] text-white text-[7px] font-bold rounded-full flex items-center justify-center border border-white">
           {wishlistItems?.items?.length || 0}
         </span>
       </button>
@@ -59,7 +59,7 @@ export default function HeaderActions({
                   <span className="text-[12px] font-semibold text-gray-600 group-hover:text-gray-900 transition-colors">Admin Dashboard</span>
                 </DropdownMenuItem>
               )}
-              <DropdownMenuItem onClick={() => navigate("/shop/account")} className="rounded-xl py-3 px-3 cursor-pointer group hover:bg-gray-50 outline-none">
+              <DropdownMenuItem onClick={() => navigate("/account")} className="rounded-xl py-3 px-3 cursor-pointer group hover:bg-gray-50 outline-none">
                 <User className="mr-3 h-4 w-4 text-gray-400 group-hover:text-gray-900 transition-colors" />
                 <span className="text-[12px] font-semibold text-gray-600 group-hover:text-gray-900 transition-colors">Personal Profile</span>
               </DropdownMenuItem>

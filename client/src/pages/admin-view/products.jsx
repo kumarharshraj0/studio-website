@@ -50,7 +50,10 @@ function AdminProducts() {
       ? dispatch(
           editProduct({
             id: currentEditedId,
-            formData,
+            formData: {
+              ...formData,
+              image: uploadedImageUrl,
+            },
           })
         ).then((data) => {
           console.log(data, "edit");
@@ -117,6 +120,7 @@ function AdminProducts() {
                 setCurrentEditedId={setCurrentEditedId}
                 product={productItem}
                 handleDelete={handleDelete}
+                setUploadedImageUrl={setUploadedImageUrl}
               />
             ))
           : null}
@@ -127,6 +131,7 @@ function AdminProducts() {
           setOpenCreateProductsSheet(false);
           setCurrentEditedId(null);
           setFormData(initialState);
+          setUploadedImageUrl("");
         }}
       >
         <SheetContent side="right" className="overflow-auto">

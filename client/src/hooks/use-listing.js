@@ -3,19 +3,51 @@ import { useDispatch, useSelector } from "react-redux";
 import { useSearchParams } from "react-router-dom";
 import { fetchAllFilteredProducts, fetchProductDetails } from "@/store/shop/products-slice";
 import { addToCart, fetchCartItems } from "@/store/shop/cart-slice";
+import { fetchCategories, fetchBrands } from "@/store/admin/taxonomy-slice";
 import { useToast } from "@/components/ui/use-toast";
 
 export function useListing() {
   const dispatch = useDispatch();
-  const { productList, productDetails } = useSelector((state) => state.shopProducts);
+  const { productList, productDetails, totalPages, currentPage } = useSelector((state) => state.shopProducts);
   const { user } = useSelector((state) => state.auth);
   const [filters, setFilters] = useState(JSON.parse(sessionStorage.getItem("filters")) || {});
   const [sort, setSort] = useState("price-lowtohigh");
   const [priceRange, setPriceRange] = useState([0]);
-  const [, setSearchParams] = useSearchParams();
+  const [page, setPage] = useState(1);
+  const [searchParams, setSearchParams] = useSearchParams();
   const [openDetailsDialog, setOpenDetailsDialog] = useState(false);
   const [keyword, setKeyword] = useState("");
   const { toast } = useToast();
+  const { categories, brands } = useSelector((state) => state.adminTaxonomy);
+
+  useEffect(() => {
+    dispatch(fetchCategories());
+    dispatch(fetchBrands());
+  }, [dispatch]);
+
+  // Sync initial filters from URL search params if present
+  useEffect(() => {
+    const params = Object.fromEntries([...searchParams]);
+    if (Object.keys(params).length > 0) {
+      let initialFilters = {};
+      for (const key in params) {
+        if (key === 'category' || key === 'brand') {
+          initialFilters[key] = params[key].split(',');
+        }
+      }
+      if (Object.keys(initialFilters).length > 0) {
+        setFilters(initialFilters);
+        sessionStorage.setItem("filters", JSON.stringify(initialFilters));
+      }
+    }
+  }, []);
+
+  const dynamicFilterOptions = useMemo(() => {
+    return {
+      category: categories.map(c => ({ id: c.id, label: c.name })),
+      brand: brands.map(b => ({ id: b.id, label: b.name }))
+    };
+  }, [categories, brands]);
 
   useEffect(() => {
     if (filters && Object.keys(filters).length > 0) {
@@ -25,8 +57,8 @@ export function useListing() {
   }, [filters]);
 
   useEffect(() => {
-    dispatch(fetchAllFilteredProducts({ filterParams: filters, sortParams: sort }));
-  }, [dispatch, sort, filters]);
+    dispatch(fetchAllFilteredProducts({ filterParams: filters, sortParams: sort, keyword, page, limit: 8 }));
+  }, [dispatch, sort, filters, keyword, page]);
 
   useEffect(() => {
     if (productDetails !== null) setOpenDetailsDialog(true);
@@ -46,6 +78,7 @@ export function useListing() {
       else cpyFilters[getSectionId].splice(indexOfCurrentOption, 1);
     }
     setFilters(cpyFilters);
+    setPage(1); // Reset page on filter
     sessionStorage.setItem("filters", JSON.stringify(cpyFilters));
   }, [filters]);
 
@@ -97,6 +130,11 @@ export function useListing() {
     productDetails,
     filteredProducts,
     handleGetProductDetails,
-    handleAddtoCart
+    handleAddtoCart,
+    dynamicFilterOptions,
+    page,
+    setPage,
+    totalPages,
+    currentPage
   };
 }

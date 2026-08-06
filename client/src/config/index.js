@@ -58,10 +58,10 @@ export const addProductFormElements = [
     name: "category",
     componentType: "select",
     options: [
-      { id: "men", label: "Men" },
-      { id: "women", label: "Women" },
-      { id: "kids", label: "Kids" },
-      { id: "accessories", label: "Accessories" },
+      { id: "cargo", label: "Cargo & Utility" },
+      { id: "shirts", label: "Shirts & Polos" },
+      { id: "knitwear", label: "Knitwear" },
+      { id: "denim", label: "Jeans & Denim" },
       { id: "footwear", label: "Footwear" },
     ],
   },
@@ -70,12 +70,12 @@ export const addProductFormElements = [
     name: "brand",
     componentType: "select",
     options: [
-      { id: "nike", label: "Nike" },
-      { id: "adidas", label: "Adidas" },
-      { id: "puma", label: "Puma" },
-      { id: "levi", label: "Levi's" },
+      { id: "modish", label: "Modish Wear" },
+      { id: "baccabucci", label: "Bacca Bucci" },
+      { id: "denimclub", label: "Denim Club" },
+      { id: "imported", label: "Imported Premium" },
       { id: "zara", label: "Zara" },
-      { id: "h&m", label: "H&M" },
+      { id: "hm", label: "H&M" },
     ],
   },
   {
@@ -105,72 +105,67 @@ export const shoppingViewHeaderMenuItems = [
   {
     id: "home",
     label: "Home",
-    path: "/shop/home",
+    path: "/home",
   },
   {
     id: "products",
-    label: "Products",
-    path: "/shop/listing",
+    label: "All Products",
+    path: "/listing",
   },
   {
-    id: "men",
-    label: "Men",
-    path: "/shop/listing",
+    id: "cargo",
+    label: "Cargo",
+    path: "/listing",
   },
   {
-    id: "women",
-    label: "Women",
-    path: "/shop/listing",
+    id: "shirts",
+    label: "Shirts",
+    path: "/listing",
   },
   {
-    id: "kids",
-    label: "Kids",
-    path: "/shop/listing",
+    id: "knitwear",
+    label: "Knitwear",
+    path: "/listing",
   },
   {
     id: "footwear",
     label: "Footwear",
-    path: "/shop/listing",
-  },
-  {
-    id: "accessories",
-    label: "Accessories",
-    path: "/shop/listing",
+    path: "/listing",
   },
 ];
 
 export const categoryOptionsMap = {
-  men: "Men",
-  women: "Women",
-  kids: "Kids",
-  accessories: "Accessories",
+  cargo: "Cargo & Utility",
+  shirts: "Shirts & Polos",
+  knitwear: "Knitwear",
+  denim: "Jeans & Denim",
   footwear: "Footwear",
 };
 
 export const brandOptionsMap = {
-  nike: "Nike",
-  adidas: "Adidas",
-  puma: "Puma",
-  levi: "Levi",
+  modish: "Modish Wear",
+  baccabucci: "Bacca Bucci",
+  denimclub: "Denim Club",
+  imported: "Imported Premium",
   zara: "Zara",
-  "h&m": "H&M",
+  hm: "H&M",
 };
 
 export const filterOptions = {
   category: [
-    { id: "men", label: "Men" },
-    { id: "women", label: "Women" },
-    { id: "kids", label: "Kids" },
-    { id: "accessories", label: "Accessories" },
+    { id: "cargo", label: "Cargo & Utility" },
+    { id: "shirts", label: "Shirts & Polos" },
+    { id: "knitwear", label: "Knitwear" },
+    { id: "denim", label: "Jeans & Denim" },
     { id: "footwear", label: "Footwear" },
   ],
   brand: [
-    { id: "nike", label: "Nike" },
-    { id: "adidas", label: "Adidas" },
-    { id: "puma", label: "Puma" },
-    { id: "levi", label: "Levi's" },
+    { id: "modish", label: "Modish Wear" },
+    { id: "baccabucci", label: "Bacca Bucci" },
+    { id: "denimclub", label: "Denim Club" },
+    { id: "imported", label: "Imported Premium" },
     { id: "zara", label: "Zara" },
-    { id: "h&m", label: "H&M" },
+    { id: "hm", label: "H&M" },
   ],
 };
 
@@ -219,20 +214,20 @@ export const addressFormControls = [
 ];
 
 export const categoriesWithIcon = [
-  { id: "men", label: "Men", image: "https://images.unsplash.com/photo-1490114538077-0a7f8cb49891?q=80&w=2070&auto=format&fit=crop" },
-  { id: "women", label: "Women", image: "https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=2070&auto=format&fit=crop" },
-  { id: "kids", label: "Kids", image: "https://images.unsplash.com/photo-1519452635265-7b1fbfd1e4e0?q=80&w=2070&auto=format&fit=crop" },
-  { id: "footwear", label: "Footwear", image: "https://images.unsplash.com/photo-1549298916-b41d501d3772?q=80&w=2062&auto=format&fit=crop" },
-  { id: "accessories", label: "Accessories", image: "https://images.unsplash.com/photo-1523206489230-c012c64b2b48?q=80&w=1974&auto=format&fit=crop" },
+  { id: "cargo", label: "Cargo", image: "/categories/cargo.png" },
+  { id: "shirts", label: "Shirts", image: "/categories/shirts.png" },
+  { id: "knitwear", label: "Knitwear", image: "/categories/knitwear.png" },
+  { id: "footwear", label: "Footwear", image: "/categories/footwear.png" },
+  { id: "denim", label: "Denim", image: "/categories/denim.png" },
 ];
 
 export const brandsWithIcon = [
-  { id: "zara", label: "Zara", image: "/brands/zara.jpg", color: "bg-white" },
-  { id: "h&m", label: "H&M", image: "/brands/hm.png", color: "bg-white" },
-  { id: "adidas", label: "Adidas", image: "/brands/adidas.png", color: "bg-white" },
-  { id: "puma", label: "Puma", image: "/brands/puma.png", color: "bg-white" },
-  { id: "nike", label: "Nike", image: "/brands/nike.png", color: "bg-white" },
-  { id: "levi", label: "Levi's", image: "/brands/levi.png", color: "bg-white" },
+  { id: "modish", label: "Modish Wear", image: "/brands/modish.svg", color: "bg-white" },
+  { id: "baccabucci", label: "Bacca Bucci", image: "/brands/baccabucci.svg", color: "bg-white" },
+  { id: "denimclub", label: "Denim Club", image: "/brands/denimclub.svg", color: "bg-white" },
+  { id: "imported", label: "Imported Premium", image: "/brands/imported.svg", color: "bg-white" },
+  { id: "zara", label: "Zara", image: "/brands/zara.svg", color: "bg-white" },
+  { id: "hm", label: "H&M", image: "/brands/hm.svg", color: "bg-white" },
 ];
 
 export const offersData = [
@@ -240,12 +235,12 @@ export const offersData = [
     id: 1,
     title: "Summer Collection 2024",
     description: "Get up to 50% off on all summer essentials.",
-    image: "https://images.unsplash.com/photo-1469334031218-e382a71b716b?q=80&w=2070&auto=format&fit=crop",
+    image: "/offers/summer.png",
   },
   {
     id: 2,
     title: "Premium Footwear",
     description: "Step into style with our latest footwear range.",
-    image: "https://images.unsplash.com/photo-1460353581641-37baddab0fa2?q=80&w=2071&auto=format&fit=crop",
+    image: "/offers/footwear.png",
   },
 ];

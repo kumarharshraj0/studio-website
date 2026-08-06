@@ -7,34 +7,14 @@ const products = [
     image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&q=80&w=800",
     title: "Nike Air Max 270",
     description: "Classic Nike Air Max with comfort and style.",
-    category: "men",
+    category: "footwear",
     brand: "nike",
     price: 150,
     salePrice: 120,
     totalStock: 50,
     averageReview: 4.5,
-  },
-  {
-    image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&q=80&w=800",
-    title: "Smart Watch Elite",
-    description: "Modern smart watch with health tracking.",
-    category: "accessories",
-    brand: "adidas",
-    price: 200,
-    salePrice: 180,
-    totalStock: 30,
-    averageReview: 4.2,
-  },
-  {
-    image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&q=80&w=800",
-    title: "Premium Wireless Headphones",
-    description: "High-quality sound with noise cancellation.",
-    category: "accessories",
-    brand: "puma",
-    price: 300,
-    salePrice: 250,
-    totalStock: 20,
-    averageReview: 4.8,
+    sizes: ["US 7", "US 8", "US 9", "US 10", "US 11"],
+    colors: ["Red", "Black", "White"]
   },
   {
     image: "https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&q=80&w=800",
@@ -46,6 +26,8 @@ const products = [
     salePrice: 60,
     totalStock: 40,
     averageReview: 4.0,
+    sizes: ["S", "M", "L", "XL"],
+    colors: ["Blue", "Black"]
   },
   {
     image: "https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?auto=format&fit=crop&q=80&w=800",
@@ -57,6 +39,8 @@ const products = [
     salePrice: 20,
     totalStock: 100,
     averageReview: 4.3,
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    colors: ["White", "Black", "Grey", "Navy"]
   },
   {
     image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&q=80&w=800",
@@ -68,28 +52,8 @@ const products = [
     salePrice: 35,
     totalStock: 25,
     averageReview: 4.6,
-  },
-  {
-    image: "https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&q=80&w=800",
-    title: "Leather Handbag",
-    description: "Elegant leather handbag for women.",
-    category: "accessories",
-    brand: "zara",
-    price: 120,
-    salePrice: 100,
-    totalStock: 15,
-    averageReview: 4.7,
-  },
-  {
-    image: "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&q=80&w=800",
-    title: "Men's Leather Shoes",
-    description: "Sophisticated leather shoes for formal events.",
-    category: "footwear",
-    brand: "nike",
-    price: 110,
-    salePrice: 95,
-    totalStock: 20,
-    averageReview: 4.4,
+    sizes: ["XS", "S", "M", "L"],
+    colors: ["Pink", "Yellow"]
   },
   {
     image: "https://images.unsplash.com/photo-1516762689617-e1cffcef479d?auto=format&fit=crop&q=80&w=800",
@@ -101,17 +65,8 @@ const products = [
     salePrice: 45,
     totalStock: 60,
     averageReview: 4.1,
-  },
-  {
-    image: "https://images.unsplash.com/photo-1542272230-7f39363a6bbd?auto=format&fit=crop&q=80&w=800",
-    title: "Sporty Sneakers",
-    description: "Comfortable sneakers for active lifestyles.",
-    category: "footwear",
-    brand: "puma",
-    price: 90,
-    salePrice: 75,
-    totalStock: 35,
-    averageReview: 4.2,
+    sizes: ["S", "M", "L", "XL"],
+    colors: ["Grey", "Black", "Red"]
   },
   {
     image: "https://images.unsplash.com/photo-1520975916090-3105956dac50?auto=format&fit=crop&q=80&w=800",
@@ -123,17 +78,8 @@ const products = [
     salePrice: 55,
     totalStock: 45,
     averageReview: 4.5,
-  },
-  {
-    image: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&q=80&w=800",
-    title: "Kids' Graphic Tee",
-    description: "Fun and colorful graphic tee for kids.",
-    category: "kids",
-    brand: "h&m",
-    price: 15,
-    salePrice: 12,
-    totalStock: 80,
-    averageReview: 4.3,
+    sizes: ["26", "28", "30", "32"],
+    colors: ["Blue", "Black"]
   },
   {
     image: "https://images.unsplash.com/photo-1519706332585-463bdd2c6324?auto=format&fit=crop&q=80&w=800",
@@ -145,28 +91,8 @@ const products = [
     salePrice: 200,
     totalStock: 10,
     averageReview: 4.9,
-  },
-  {
-    image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&q=80&w=800",
-    title: "Classic Sunglasses",
-    description: "Protect your eyes with style.",
-    category: "accessories",
-    brand: "nike",
-    price: 50,
-    salePrice: 40,
-    totalStock: 50,
-    averageReview: 4.1,
-  },
-  {
-    image: "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&q=80&w=800",
-    title: "Canvas Sneakers",
-    description: "Simple and clean canvas sneakers.",
-    category: "footwear",
-    brand: "adidas",
-    price: 60,
-    salePrice: 50,
-    totalStock: 70,
-    averageReview: 4.0,
+    sizes: ["S", "M", "L"],
+    colors: ["Black", "Red", "Emerald"]
   },
   {
     image: "https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&q=80&w=800",
@@ -178,17 +104,8 @@ const products = [
     salePrice: 25,
     totalStock: 90,
     averageReview: 4.2,
-  },
-  {
-    image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&q=80&w=800",
-    title: "Kids' Denim Overall",
-    description: "Cute and durable overalls for kids.",
-    category: "kids",
-    brand: "levi",
-    price: 40,
-    salePrice: 32,
-    totalStock: 30,
-    averageReview: 4.4,
+    sizes: ["S", "M", "L", "XL"],
+    colors: ["Black", "Grey"]
   },
   {
     image: "https://images.unsplash.com/photo-1520006403993-47101918ce60?auto=format&fit=crop&q=80&w=800",
@@ -200,6 +117,8 @@ const products = [
     salePrice: 40,
     totalStock: 40,
     averageReview: 4.3,
+    sizes: ["S", "M", "L"],
+    colors: ["Cream", "Beige", "Grey"]
   },
   {
     image: "https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&q=80&w=800",
@@ -211,18 +130,9 @@ const products = [
     salePrice: 130,
     totalStock: 15,
     averageReview: 4.6,
-  },
-  {
-    image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&q=80&w=800",
-    title: "Kids' Sneakers",
-    description: "Durable sneakers for active kids.",
-    category: "kids",
-    brand: "nike",
-    price: 45,
-    salePrice: 38,
-    totalStock: 50,
-    averageReview: 4.2,
-  },
+    sizes: ["38", "40", "42", "44"],
+    colors: ["Navy", "Black", "Charcoal"]
+  }
 ];
 
 async function seedDB() {
@@ -230,12 +140,12 @@ async function seedDB() {
     await mongoose.connect(process.env.MONGODB_URL);
     console.log("Connected to MongoDB...");
 
-    // Clear existing products (optional)
-    // await Product.deleteMany({});
-    // console.log("Cleared existing products.");
+    // Clear existing products
+    await Product.deleteMany({});
+    console.log("Cleared existing products.");
 
     await Product.insertMany(products);
-    console.log("20 dummy products inserted successfully!");
+    console.log(`${products.length} dummy products inserted successfully!`);
 
     mongoose.connection.close();
   } catch (error) {

@@ -13,9 +13,9 @@ export default function MobileNav({
 }) {
   return (
     <div className="flex lg:hidden items-center gap-6">
-      <button onClick={() => navigate('/shop/wishlist')} className="relative text-gray-900">
-        <Heart className={`w-5.5 h-5.5 ${wishlistItems?.items?.length > 0 ? "fill-[#A0522D] text-[#A0522D]" : "stroke-[1.6]"}`} />
-        <span className="absolute -top-1 -right-1 h-3.5 w-3.5 bg-[#A0522D] text-white text-[7px] font-bold rounded-full flex items-center justify-center">
+      <button onClick={() => navigate('/wishlist')} className="relative text-gray-900">
+        <Heart className={`w-5.5 h-5.5 ${wishlistItems?.items?.length > 0 ? "fill-[#4f46e5] text-[#4f46e5]" : "stroke-[1.6]"}`} />
+        <span className="absolute -top-1 -right-1 h-3.5 w-3.5 bg-[#4f46e5] text-white text-[7px] font-bold rounded-full flex items-center justify-center">
           {wishlistItems?.items?.length || 0}
         </span>
       </button>
@@ -31,7 +31,7 @@ export default function MobileNav({
       </Sheet>
 
       <button 
-        onClick={() => navigate(isAuthenticated ? "/shop/account" : "/auth/login")}
+        onClick={() => navigate(isAuthenticated ? "/account" : "/auth/login")}
         className="active:scale-90 transition-transform group"
       >
         {isAuthenticated ? (
@@ -58,7 +58,9 @@ export default function MobileNav({
         </SheetTrigger>
         <SheetContent side="right" className="w-full sm:max-w-md p-0 border-l border-gray-100 bg-white flex flex-col h-full shadow-2xl">
            <div className="flex justify-between items-center p-8 border-b border-black/5">
-              <span className="text-2xl font-outfit font-bold text-gray-900">Studio<span className="text-[#A0522D]">.</span></span>
+              <span className="text-2xl font-serif font-bold tracking-[-0.05em] text-gray-900 transition-transform duration-500 group-hover:scale-105 inline-block">
+                MODISH<span className="text-[#4f46e5]">.</span>
+              </span>
               <SheetClose className="h-12 w-12 rounded-2xl bg-gray-50 flex items-center justify-center text-gray-400 hover:text-gray-900 transition-colors">
                 <X className="w-5 h-5" />
               </SheetClose>
@@ -71,7 +73,7 @@ export default function MobileNav({
                     <Link to={item.path} className="group flex items-end justify-between">
                       <div className="space-y-1">
                          <p className="text-[10px] font-bold text-gray-300 uppercase tracking-[0.4em]">0{index + 1}</p>
-                         <h3 className="text-5xl font-outfit font-normal text-gray-900 tracking-tighter group-active:text-[#A0522D] transition-colors">{item.label}</h3>
+                         <h3 className="text-5xl font-outfit font-normal text-gray-900 tracking-tighter group-active:text-[#4f46e5] transition-colors">{item.label}</h3>
                       </div>
                       <ArrowUpRight className="w-8 h-8 text-gray-100 group-hover:text-gray-900 transition-all duration-500 transform group-hover:translate-x-1 group-hover:-translate-y-1" />
                     </Link>
@@ -81,7 +83,7 @@ export default function MobileNav({
 
               <div className="mt-20 pt-12 border-t border-gray-50 space-y-10">
                  <div className="space-y-4">
-                    <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Connect with Studio</p>
+                    <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Connect with Modish Wear</p>
                     <div className="flex gap-6">
                        <a href="#" className="h-12 w-12 rounded-2xl bg-gray-50 flex items-center justify-center text-gray-400 hover:bg-gray-900 hover:text-white transition-all"><Instagram className="w-5 h-5" /></a>
                        <a href="#" className="h-12 w-12 rounded-2xl bg-gray-50 flex items-center justify-center text-gray-400 hover:bg-gray-900 hover:text-white transition-all"><Twitter className="w-5 h-5" /></a>
@@ -115,7 +117,7 @@ export default function MobileNav({
            </div>
 
            <div className="p-10 text-center">
-              <p className="text-[9px] font-bold text-gray-300 uppercase tracking-[0.3em]">© 2024 Studio Collection</p>
+              <p className="text-[9px] font-bold text-gray-300 uppercase tracking-[0.3em]">© 2024 Modish Wear</p>
            </div>
         </SheetContent>
       </Sheet>

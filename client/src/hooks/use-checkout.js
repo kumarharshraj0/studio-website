@@ -55,6 +55,7 @@ export function useCheckout() {
         price: item?.salePrice > 0 ? item?.salePrice : item?.price,
         quantity: item?.quantity,
         size: item?.size,
+        color: item?.color,
       })),
       addressInfo: { ...formData },
       orderStatus: "pending",

@@ -36,7 +36,8 @@ const UserCartItemsContent = React.memo(({ cartItem }) => {
       dispatch(updateCartQuantityGuest({ 
         productId: getCartItem?.productId, 
         quantity: newQuantity, 
-        size: getCartItem?.size 
+        size: getCartItem?.size,
+        color: getCartItem?.color 
       }));
       toast({ title: "Quantity updated" });
       return;
@@ -47,7 +48,8 @@ const UserCartItemsContent = React.memo(({ cartItem }) => {
         userId: user?.id,
         productId: getCartItem?.productId,
         quantity: newQuantity,
-        size: getCartItem?.size
+        size: getCartItem?.size,
+        color: getCartItem?.color
       })
     ).then((data) => {
       if (data?.payload?.success) {
@@ -61,7 +63,8 @@ const UserCartItemsContent = React.memo(({ cartItem }) => {
     if (!isAuthenticated) {
       dispatch(deleteCartItemGuest({ 
         productId: getCartItem?.productId, 
-        size: getCartItem?.size 
+        size: getCartItem?.size,
+        color: getCartItem?.color
       }));
       toast({ title: "Item removed", variant: "destructive" });
       return;
@@ -70,7 +73,8 @@ const UserCartItemsContent = React.memo(({ cartItem }) => {
     dispatch(deleteCartItem({ 
       userId: user?.id, 
       productId: getCartItem?.productId,
-      size: getCartItem?.size 
+      size: getCartItem?.size,
+      color: getCartItem?.color 
     }))
       .then((data) => {
         if (data?.payload?.success) {
@@ -99,6 +103,9 @@ const UserCartItemsContent = React.memo(({ cartItem }) => {
             </h3>
             {cartItem?.size && (
               <p className="text-[9px] font-bold text-gray-400 uppercase tracking-widest">Size: {cartItem?.size}</p>
+            )}
+            {cartItem?.color && (
+              <p className="text-[9px] font-bold text-gray-400 uppercase tracking-widest">Color: {cartItem?.color}</p>
             )}
           </div>
           <button 

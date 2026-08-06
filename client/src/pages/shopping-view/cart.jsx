@@ -1,3 +1,4 @@
+import SEO from "../../components/seo";
 import { useSelector } from "react-redux";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -20,6 +21,7 @@ function ShoppingCart() {
 
   return (
     <div className="flex flex-col min-h-screen bg-[#F9FAFB]">
+      <SEO title="Your Cart" description="View items in your shopping cart." keywords="cart, shopping cart" />
       <div className="relative h-[45vh] w-full overflow-hidden">
         <img
           src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=2070&auto=format&fit=crop"
@@ -48,7 +50,7 @@ function ShoppingCart() {
               ) : (
                 <div className="py-20 text-center">
                   <p className="text-gray-400 font-bold uppercase tracking-widest text-xs">Your bag is currently empty</p>
-                  <Button onClick={() => navigate('/shop/listing')} variant="link" className="mt-4 text-gray-900 font-bold uppercase text-[10px] tracking-widest">Start Exploring</Button>
+                  <Button onClick={() => navigate('/listing')} variant="link" className="mt-4 text-gray-900 font-bold uppercase text-[10px] tracking-widest">Start Exploring</Button>
                 </div>
               )}
             </div>
@@ -67,7 +69,7 @@ function ShoppingCart() {
                 <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Subtotal</span>
                 <span className="text-4xl font-outfit font-bold text-gray-900 leading-none">₹{totalCartAmount.toLocaleString()}</span>
               </div>
-              <Button onClick={() => navigate("/shop/checkout")} className="w-full h-16 rounded-2xl bg-[#0F172A] hover:bg-black text-white font-bold uppercase text-[10px] tracking-[0.2em] flex items-center justify-center gap-3 shadow-xl shadow-gray-200">
+              <Button onClick={() => navigate("/checkout")} className="w-full h-16 rounded-2xl bg-[#0F172A] hover:bg-black text-white font-bold uppercase text-[10px] tracking-[0.2em] flex items-center justify-center gap-3 shadow-xl shadow-gray-200">
                 Proceed to Checkout <ArrowRight className="w-4 h-4" />
               </Button>
               <p className="text-center text-[9px] font-medium text-gray-400 uppercase tracking-widest">Secure encrypted transaction enabled</p>

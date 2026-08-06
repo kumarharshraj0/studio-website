@@ -8,8 +8,8 @@ import { optimizeImageUrl } from "@/lib/utils";
 
 const HeroBanner = React.memo(({ currentSlide, setCurrentSlide, navigate }) => {
   return (
-    <section className="relative w-full bg-white pt-16 pb-4 md:pt-24 md:pb-6 px-4 md:px-8 lg:px-16 overflow-hidden">
-      <div className="relative w-full h-[320px] md:h-[600px] lg:h-[82vh] rounded-[2rem] md:rounded-[4rem] overflow-hidden shadow-[0_40px_100px_-20px_rgba(0,0,0,0.3)] group bg-[#0A0A0A]">
+    <section className="relative w-full bg-white pt-28 pb-4 md:pt-32 md:pb-6 px-4 md:px-8 lg:px-16 overflow-hidden">
+      <div className="relative w-full h-[280px] md:h-[600px] lg:h-[82vh] rounded-[2rem] md:rounded-[4rem] overflow-hidden shadow-[0_40px_100px_-20px_rgba(0,0,0,0.3)] group bg-[#0A0A0A]">
         <AnimatePresence mode="wait">
           {studioBanners?.map((slide, index) => index === currentSlide && (
             <motion.div 
@@ -21,7 +21,7 @@ const HeroBanner = React.memo(({ currentSlide, setCurrentSlide, navigate }) => {
               className="absolute inset-0"
             >
               <img 
-                src={optimizeImageUrl(slide.image, 1200)} 
+                src={optimizeImageUrl(slide.image, 800)} 
                 className="w-full h-full object-cover brightness-90 transition-transform duration-1000 group-hover:scale-105" 
                 alt="Hero Banner" 
                 fetchpriority={index === 0 ? "high" : "auto"}
@@ -65,7 +65,7 @@ const HeroBanner = React.memo(({ currentSlide, setCurrentSlide, navigate }) => {
                     className="pt-2 md:pt-4"
                   >
                     <Button 
-                      onClick={() => navigate('/shop/listing')} 
+                      onClick={() => navigate('/listing')} 
                       className="h-10 md:h-14 px-8 md:px-10 rounded-full bg-white/10 backdrop-blur-xl border border-white/20 text-white font-semibold uppercase text-[8px] md:text-[9px] tracking-[0.2em] md:tracking-[0.3em] hover:bg-white hover:text-black transition-all shadow-2xl group"
                     >
                       Explore Collection <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />

@@ -32,16 +32,21 @@ function TrustSignals() {
           <div className="w-full lg:w-1/2 relative">
             <div className="relative rounded-3xl overflow-hidden shadow-2xl z-10">
               <img 
-                src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&q=80&w=1000" 
+                src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&q=80&w=800" 
                 alt="Premium Fashion Store" 
+                width="800"
+                height="500"
+                loading="lazy"
                 className="w-full h-[500px] object-cover"
               />
             </div>
-            {/* Decorative overlapping element */}
             <div className="absolute -top-10 -left-10 w-40 h-40 rounded-full border-8 border-white overflow-hidden shadow-xl z-20 hidden md:block">
               <img 
-                src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&q=80&w=300" 
-                alt="Fashion detail" 
+                src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&q=80&w=160" 
+                alt="Fashion detail"
+                width="160"
+                height="160"
+                loading="lazy" 
                 className="w-full h-full object-cover"
               />
             </div>
@@ -56,7 +61,7 @@ function TrustSignals() {
           <div className="w-full lg:w-1/2">
             <div className="max-w-xl">
               <h2 className="text-3xl md:text-4xl font-outfit font-bold text-gray-900 mb-6 leading-tight">
-                Why People Choose <span className="text-gray-900 relative">STUDIO. <span className="absolute bottom-1 left-0 w-full h-1 bg-primary/20 -z-10"></span></span>
+                Why People Choose <span className="text-gray-900 relative">MODISH. <span className="absolute bottom-1 left-0 w-full h-1 bg-primary/20 -z-10"></span></span>
               </h2>
               <p className="text-gray-600 text-lg mb-12 leading-relaxed">
                 From curated premium collections to world-class customer service, we are committed to making your shopping experience seamless, elegant, and incredibly satisfying.

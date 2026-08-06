@@ -14,7 +14,7 @@ function ProductDetailsDialog({ open, setOpen, productDetails }) {
   const {
     reviewMsg, setReviewMsg, rating, setRating, quantity, setQuantity,
     mainImage, setMainImage, reviews, averageReview, handleAddReview,
-    handleAddtoCart
+    handleAddtoCart, selectedSize, setSelectedSize, selectedColor, setSelectedColor
   } = useProductDetails(productDetails);
 
   return (
@@ -30,6 +30,8 @@ function ProductDetailsDialog({ open, setOpen, productDetails }) {
           <ProductInfo 
             productDetails={productDetails} averageReview={averageReview} reviewsCount={reviews?.length || 0}
             quantity={quantity} setQuantity={setQuantity} handleAddtoCart={handleAddtoCart}
+            selectedSize={selectedSize} setSelectedSize={setSelectedSize}
+            selectedColor={selectedColor} setSelectedColor={setSelectedColor}
           />
         </div>
 

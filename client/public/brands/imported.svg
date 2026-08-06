@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#2E2E2E"/>
+  <circle cx="200" cy="200" r="150" fill="none" stroke="#FFFFFF" stroke-width="6"/>
+  <text x="50%" y="45%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="serif" font-size="28" font-weight="normal" letter-spacing="6">IMPORTED</text>
+  <text x="50%" y="60%" dominant-baseline="middle" text-anchor="middle" fill="#999999" font-family="sans-serif" font-size="16" font-weight="bold" letter-spacing="8">PREMIUM</text>
+</svg>

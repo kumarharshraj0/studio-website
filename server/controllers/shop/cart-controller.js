@@ -3,7 +3,7 @@ const Product = require("../../models/Product");
 
 const addToCart = async (req, res) => {
   try {
-    const { userId, productId, quantity, size } = req.body;
+    const { userId, productId, quantity, size, color } = req.body;
 
     if (!userId || !productId || quantity <= 0) {
       return res.status(400).json({
@@ -30,11 +30,12 @@ const addToCart = async (req, res) => {
     const findCurrentProductIndex = cart.items.findIndex(
       (item) => 
         item.productId.toString() === productId && 
-        (item.size === size || (!item.size && (size === "undefined" || !size)))
+        (item.size === size || (!item.size && (size === "undefined" || !size))) &&
+        (item.color === color || (!item.color && (color === "undefined" || !color)))
     );
 
     if (findCurrentProductIndex === -1) {
-      cart.items.push({ productId, quantity, size });
+      cart.items.push({ productId, quantity, size, color });
     } else {
       cart.items[findCurrentProductIndex].quantity += quantity;
     }
@@ -93,6 +94,7 @@ const fetchCartItems = async (req, res) => {
       salePrice: item.productId.salePrice,
       quantity: item.quantity,
       size: item.size,
+      color: item.color,
     }));
 
     res.status(200).json({
@@ -113,7 +115,7 @@ const fetchCartItems = async (req, res) => {
 
 const updateCartItemQty = async (req, res) => {
   try {
-    const { userId, productId, quantity, size } = req.body;
+    const { userId, productId, quantity, size, color } = req.body;
 
     if (!userId || !productId || quantity <= 0) {
       return res.status(400).json({
@@ -133,7 +135,8 @@ const updateCartItemQty = async (req, res) => {
     const findCurrentProductIndex = cart.items.findIndex(
       (item) => 
         item.productId.toString() === productId && 
-        (item.size === size || (!item.size && (size === "undefined" || !size)))
+        (item.size === size || (!item.size && (size === "undefined" || !size))) &&
+        (item.color === color || (!item.color && (color === "undefined" || !color)))
     );
 
     if (findCurrentProductIndex === -1) {
@@ -159,6 +162,7 @@ const updateCartItemQty = async (req, res) => {
       salePrice: item.productId ? item.productId.salePrice : null,
       quantity: item.quantity,
       size: item.size,
+      color: item.color,
     }));
 
     res.status(200).json({
@@ -179,7 +183,7 @@ const updateCartItemQty = async (req, res) => {
 
 const deleteCartItem = async (req, res) => {
   try {
-    const { userId, productId, size } = req.params;
+    const { userId, productId, size, color } = req.params;
     if (!userId || !productId) {
       return res.status(400).json({
         success: false,
@@ -202,7 +206,8 @@ const deleteCartItem = async (req, res) => {
     cart.items = cart.items.filter(
       (item) => !(
         item.productId._id.toString() === productId && 
-        (item.size === size || (!item.size && (size === "undefined" || !size)))
+        (item.size === size || (!item.size && (size === "undefined" || !size))) &&
+        (item.color === color || (!item.color && (color === "undefined" || !color)))
       )
     );
 
@@ -221,6 +226,7 @@ const deleteCartItem = async (req, res) => {
       salePrice: item.productId ? item.productId.salePrice : null,
       quantity: item.quantity,
       size: item.size,
+      color: item.color,
     }));
 
     res.status(200).json({
@@ -257,15 +263,16 @@ const syncCart = async (req, res) => {
     }
 
     for (const item of items) {
-      const { productId, quantity, size } = item;
+      const { productId, quantity, size, color } = item;
       const findCurrentProductIndex = cart.items.findIndex(
         (i) => 
           i.productId.toString() === productId && 
-          (i.size === size || (!i.size && (size === "undefined" || !size)))
+          (i.size === size || (!i.size && (size === "undefined" || !size))) &&
+          (i.color === color || (!i.color && (color === "undefined" || !color)))
       );
 
       if (findCurrentProductIndex === -1) {
-        cart.items.push({ productId, quantity, size });
+        cart.items.push({ productId, quantity, size, color });
       } else {
         cart.items[findCurrentProductIndex].quantity += quantity;
       }

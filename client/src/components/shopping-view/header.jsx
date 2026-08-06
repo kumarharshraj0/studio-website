@@ -26,9 +26,9 @@ const ShoppingHeader = React.memo(() => {
         isScrolled ? "h-16 bg-white/10 backdrop-blur-2xl" : "h-20 bg-white/5 backdrop-blur-2xl"
       }`}>
         <div className="h-full flex items-center justify-between px-6 md:px-10 lg:px-12">
-          <Link to="/shop/home" className="group">
+          <Link to="/home" className="group">
             <span className="text-2xl font-serif font-bold tracking-[-0.05em] text-gray-900 transition-transform duration-500 group-hover:scale-105 inline-block">
-              Studio<span className="text-[#A0522D]">.</span>
+              MODISH<span className="text-[#4f46e5]">.</span>
             </span>
           </Link>
 

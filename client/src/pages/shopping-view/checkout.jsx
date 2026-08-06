@@ -1,3 +1,4 @@
+import SEO from "../../components/seo";
 import React from "react";
 import CheckoutHeader from "@/components/shopping-view/checkout-header";
 import RecipientForm from "@/components/shopping-view/recipient-form";
@@ -22,6 +23,7 @@ function ShoppingCheckout() {
 
   return (
     <div className="min-h-screen bg-[#F9FAFB] pt-24 pb-20">
+      <SEO title="Checkout" description="Securely checkout your Modish Wear cart." keywords="checkout, payment, secure" />
       <div className="container mx-auto px-6 lg:px-20">
         <CheckoutHeader />
 

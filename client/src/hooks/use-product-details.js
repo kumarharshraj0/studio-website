@@ -8,6 +8,8 @@ export function useProductDetails(productDetails) {
   const [reviewMsg, setReviewMsg] = useState("");
   const [rating, setRating] = useState(0);
   const [quantity, setQuantity] = useState(1);
+  const [selectedSize, setSelectedSize] = useState("");
+  const [selectedColor, setSelectedColor] = useState("");
   const [mainImage, setMainImage] = useState(productDetails?.image);
   
   const dispatch = useDispatch();
@@ -19,6 +21,8 @@ export function useProductDetails(productDetails) {
     if (productDetails !== null) {
       dispatch(getReviews(productDetails?._id));
       setQuantity(1);
+      setSelectedSize("");
+      setSelectedColor("");
       setMainImage(productDetails?.image);
     }
   }, [productDetails, dispatch]);
@@ -45,20 +49,31 @@ export function useProductDetails(productDetails) {
   }, [dispatch, productDetails?._id, user, reviewMsg, rating, toast, isAuthenticated]);
 
   const handleAddtoCart = useCallback(() => {
+    if (productDetails?.category === "clothing" || productDetails?.sizes?.length > 0 || productDetails?.colors?.length > 0) {
+      if (productDetails?.sizes?.length > 0 && !selectedSize) {
+        toast({ title: "Please select a size", variant: "destructive" });
+        return;
+      }
+      if (productDetails?.colors?.length > 0 && !selectedColor) {
+        toast({ title: "Please select a color", variant: "destructive" });
+        return;
+      }
+    }
+
     if (!isAuthenticated) {
-      dispatch(addToCartGuest({ product: productDetails, quantity }));
+      dispatch(addToCartGuest({ product: productDetails, quantity, size: selectedSize, color: selectedColor }));
       toast({ title: "Product added to cart" });
       return;
     }
 
-    dispatch(addToCart({ userId: user?.id, productId: productDetails?._id, quantity }))
+    dispatch(addToCart({ userId: user?.id, productId: productDetails?._id, quantity, size: selectedSize, color: selectedColor }))
       .then((data) => {
         if (data?.payload?.success) {
           dispatch(fetchCartItems(user?.id));
           toast({ title: "Product added to cart" });
         }
       });
-  }, [dispatch, user?.id, productDetails, quantity, toast, isAuthenticated]);
+  }, [dispatch, user?.id, productDetails, quantity, selectedSize, selectedColor, toast, isAuthenticated]);
 
   const averageReview = useMemo(() => {
     if (reviews && reviews.length > 0) {
@@ -71,6 +86,8 @@ export function useProductDetails(productDetails) {
     reviewMsg, setReviewMsg,
     rating, setRating,
     quantity, setQuantity,
+    selectedSize, setSelectedSize,
+    selectedColor, setSelectedColor,
     mainImage, setMainImage,
     reviews,
     averageReview,

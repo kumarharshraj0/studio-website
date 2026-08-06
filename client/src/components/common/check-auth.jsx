@@ -6,18 +6,18 @@ function CheckAuth({ isAuthenticated, user, children }) {
   const isGuestAllowedPath =
     location.pathname.includes("/login") ||
     location.pathname.includes("/register") ||
-    location.pathname.includes("/shop/home") ||
-    location.pathname.includes("/shop/listing") ||
-    location.pathname.includes("/shop/search");
+    location.pathname.includes("/home") ||
+    location.pathname.includes("/listing") ||
+    location.pathname.includes("/search");
 
   if (location.pathname === "/") {
     if (!isAuthenticated) {
-      return <Navigate to="/shop/home" />;
+      return <Navigate to="/home" />;
     } else {
       if (user?.role === "admin") {
         return <Navigate to="/admin/dashboard" />;
       } else {
-        return <Navigate to="/shop/home" />;
+        return <Navigate to="/home" />;
       }
     }
   }
@@ -34,7 +34,7 @@ function CheckAuth({ isAuthenticated, user, children }) {
     if (user?.role === "admin") {
       return <Navigate to="/admin/dashboard" />;
     } else {
-      return <Navigate to="/shop/home" />;
+      return <Navigate to="/home" />;
     }
   }
 

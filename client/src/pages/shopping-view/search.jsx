@@ -1,3 +1,4 @@
+import SEO from "../../components/seo";
 import React, { useEffect, useState, useCallback } from "react";
 import ProductDetailsDialog from "@/components/shopping-view/product-details";
 import ShoppingProductTile from "@/components/shopping-view/product-tile";
@@ -54,6 +55,7 @@ function SearchProducts() {
 
   return (
     <div className="min-h-screen bg-[#F9FAFB] pb-20">
+      <SEO title="Search" description="Search for your favorite clothing items." keywords="search, find clothes" />
       <div className="container mx-auto px-4 py-20">
         <div className="flex flex-col items-center mb-20 space-y-8">
           <div className="space-y-2 text-center">

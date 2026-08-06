@@ -7,7 +7,7 @@ export default function AnnouncementBar({ showAnnouncement, isScrolled, setShowA
   return (
     <div className="w-full bg-[#0F172A] text-white py-2 px-4 text-center relative pointer-events-auto transition-all duration-500">
       <p className="text-[9px] font-semibold uppercase tracking-[0.4em] opacity-90">
-        Complimentary Shipping on all Studio drops • limited availability
+        Complimentary Shipping on all Modish Wear drops • limited availability
       </p>
       <button
         onClick={() => setShowAnnouncement(false)}

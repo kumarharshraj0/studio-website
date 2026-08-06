@@ -11,7 +11,7 @@ const brandBgColors = [
 
 const BrandsSlider = React.memo(({ brandScrollRef, scroll, navigate }) => {
   return (
-    <section className="pt-10 pb-20 md:pt-12 md:pb-24 bg-white overflow-hidden">
+    <section className="pt-10 pb-8 md:pt-12 md:pb-12 bg-white overflow-hidden">
       <div className="container mx-auto px-6 md:px-12">
         <div className="relative flex items-center justify-center mb-12">
            <div className="text-center space-y-1">
@@ -25,7 +25,7 @@ const BrandsSlider = React.memo(({ brandScrollRef, scroll, navigate }) => {
         </div>
         <div ref={brandScrollRef} className="flex gap-8 md:gap-16 overflow-x-auto no-scrollbar pb-10 px-1 snap-x snap-mandatory scroll-smooth">
           {brandsWithIcon.map((brand, index) => (
-            <div key={brand.id} onClick={() => navigate(`/shop/listing?brand=${brand.id}`)} className="snap-start flex flex-col items-center gap-6 cursor-pointer group min-w-[140px] md:min-w-[180px]">
+            <div key={brand.id} onClick={() => navigate(`/listing?brand=${brand.id}`)} className="snap-start flex flex-col items-center gap-6 cursor-pointer group min-w-[140px] md:min-w-[180px]">
               <div className={`h-28 w-28 md:h-44 md:w-44 rounded-full ${brandBgColors[index % brandBgColors.length]} shadow-[0_15px_50px_rgba(0,0,0,0.05)] flex items-center justify-center p-2 md:p-3 transition-all duration-700 group-hover:shadow-2xl group-hover:-translate-y-3 relative overflow-hidden group-hover:scale-105 border border-transparent group-hover:border-gray-100`}>
                 <img src={brand.image} className="w-full h-full object-cover rounded-full relative z-10 transition-all duration-700 group-hover:scale-110" alt={brand.label} />
                 <div className="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />

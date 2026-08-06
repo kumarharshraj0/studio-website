@@ -12,6 +12,7 @@ import shopReviewSlice from "./shop/review-slice";
 import shopWishlistSlice from "./shop/wishlist-slice";
 import shopProfileSlice from "./shop/profile-slice";
 import commonFeatureSlice from "./common-slice";
+import adminTaxonomySlice from "./admin/taxonomy-slice";
 
 const store = configureStore({
   reducer: {
@@ -19,6 +20,7 @@ const store = configureStore({
 
     adminProducts: adminProductsSlice,
     adminOrder: adminOrderSlice,
+    adminTaxonomy: adminTaxonomySlice,
 
     shopProducts: shopProductsSlice,
     shopCart: shopCartSlice,

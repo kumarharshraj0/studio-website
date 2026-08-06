@@ -2,15 +2,15 @@ import React, { Suspense, lazy } from "react";
 import { useHome } from "@/hooks/use-home";
 import HeroBanner from "@/components/shopping-view/hero-banner";
 import FloatingSupport from "@/components/shopping-view/floating-support";
+import SEO from "@/components/seo";
 
 const OffersSlider = lazy(() => import("@/components/shopping-view/offers-slider"));
 const CollectionsSlider = lazy(() => import("@/components/shopping-view/collections-slider"));
 const BrandsSlider = lazy(() => import("@/components/shopping-view/brands-slider"));
 const FeaturedProductsGrid = lazy(() => import("@/components/shopping-view/featured-products-grid"));
 const TrustSignals = lazy(() => import("@/components/shopping-view/trust-signals"));
-const InstagramFeed = lazy(() => import("@/components/shopping-view/instagram-feed"));
+const ShopByOccasion = lazy(() => import("@/components/shopping-view/shop-by-occasion"));
 const Newsletter = lazy(() => import("@/components/shopping-view/newsletter"));
-const Footer = lazy(() => import("@/components/shopping-view/footer"));
 const Testimonials = lazy(() => import("@/components/shopping-view/testimonials"));
 const FAQ = lazy(() => import("@/components/shopping-view/faq"));
 const ProductDetailsDialog = lazy(() => import("@/components/shopping-view/product-details"));
@@ -27,6 +27,11 @@ function ShoppingHome() {
 
   return (
     <div className="flex flex-col min-h-screen bg-white">
+      <SEO 
+        title="Home"
+        description="Discover the best premium streetwear and formal collections at Modish Wear. Shop trendy printed shirts, Korean pants, and accessories at budget-friendly prices."
+        keywords="streetwear, formal wear, printed shirts, korean pants, modish wear, clothing store, fashion"
+      />
       <HeroBanner currentSlide={currentSlide} setCurrentSlide={setCurrentSlide} navigate={navigate} />
 
 
@@ -46,6 +51,30 @@ function ShoppingHome() {
           />
         </div>
 
+        <div className="pt-10">
+          <FeaturedProductsGrid
+            productList={productList?.filter(p => p.category === 'cargo')}
+            handleGetProductDetails={handleGetProductDetails}
+            handleAddtoCart={handleAddtoCart}
+            navigate={navigate}
+            title="Cargo"
+            subtitle="Trending"
+            label="Utility Wear"
+          />
+        </div>
+
+        <div className="pt-10">
+          <FeaturedProductsGrid
+            productList={productList?.filter(p => p.category === 'shirts')}
+            handleGetProductDetails={handleGetProductDetails}
+            handleAddtoCart={handleAddtoCart}
+            navigate={navigate}
+            title="Shirts"
+            subtitle="Premium"
+            label="Top Wear"
+          />
+        </div>
+
         {/* Industry Section: Press / Featured In */}
         <div className="py-20 border-y border-gray-50 bg-[#FAFAFA]/50">
           <div className="container mx-auto px-10">
@@ -62,10 +91,9 @@ function ShoppingHome() {
 
         <TrustSignals />
         <Testimonials />
-        <InstagramFeed />
+        <ShopByOccasion navigate={navigate} />
         <FAQ />
         <Newsletter />
-        <Footer />
       </Suspense>
 
       <FloatingSupport />

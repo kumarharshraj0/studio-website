@@ -1,4 +1,4 @@
-import { filterOptions } from "@/config";
+
 import { Fragment } from "react";
 import { Label } from "../ui/label";
 import { Checkbox } from "../ui/checkbox";
@@ -6,7 +6,7 @@ import { Separator } from "../ui/separator";
 import { ChevronDown, Filter } from "lucide-react";
 import { Slider } from "../ui/slider";
 
-function ProductFilter({ filters, handleFilter, priceRange, setPriceRange }) {
+function ProductFilter({ filters, handleFilter, priceRange, setPriceRange, filterOptions = {} }) {
   return (
     <div className="bg-white rounded-[2rem] p-8 shadow-[0_15px_50px_rgba(0,0,0,0.03)] border border-gray-100/50 space-y-10">
       {/* Title Section */}
@@ -27,7 +27,7 @@ function ProductFilter({ filters, handleFilter, priceRange, setPriceRange }) {
               </div>
               
               <div className="flex flex-wrap gap-2">
-                {filterOptions[keyItem].map((option) => (
+                {filterOptions[keyItem]?.map((option) => (
                   <button
                     key={option.id}
                     onClick={() => handleFilter(keyItem, option.id)}

@@ -20,6 +20,7 @@ const CartSchema = new mongoose.Schema(
           min: 1,
         },
         size: String,
+        color: String,
       },
     ],
   },

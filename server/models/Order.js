@@ -11,6 +11,7 @@ const OrderSchema = new mongoose.Schema({
       price: String,
       quantity: Number,
       size: String,
+      color: String,
     },
   ],
   addressInfo: {

@@ -81,6 +81,12 @@ function ShoppingOrderDetailsView({ orderDetails }) {
                       <div className="flex gap-3 pt-2">
                         <span className="bg-gray-50 px-3 py-1 rounded-lg text-[9px] font-bold text-gray-500 uppercase tracking-widest border border-gray-100">Unit: ₹{item.price}</span>
                         <span className="bg-gray-50 px-3 py-1 rounded-lg text-[9px] font-bold text-gray-500 uppercase tracking-widest border border-gray-100">Qty: {item.quantity}</span>
+                        {item.size && (
+                          <span className="bg-gray-50 px-3 py-1 rounded-lg text-[9px] font-bold text-gray-500 uppercase tracking-widest border border-gray-100">Size: {item.size}</span>
+                        )}
+                        {item.color && (
+                          <span className="bg-gray-50 px-3 py-1 rounded-lg text-[9px] font-bold text-gray-500 uppercase tracking-widest border border-gray-100">Color: {item.color}</span>
+                        )}
                       </div>
                     </div>
                   </div>

@@ -6,11 +6,13 @@ const initialState = {
   isLoading: false,
   productList: [],
   productDetails: null,
+  totalPages: 1,
+  currentPage: 1,
 };
 
 export const fetchAllFilteredProducts = createAsyncThunk(
   "/products/fetchAllProducts",
-  async ({ filterParams, sortParams, minPrice, maxPrice, keyword }) => {
+  async ({ filterParams, sortParams, minPrice, maxPrice, keyword, page = 1, limit = 8 }) => {
     console.log(fetchAllFilteredProducts, "fetchAllFilteredProducts");
 
     const query = new URLSearchParams({
@@ -19,6 +21,8 @@ export const fetchAllFilteredProducts = createAsyncThunk(
       minPrice: minPrice || 0,
       maxPrice: maxPrice || 100000,
       keyword: keyword || "",
+      page,
+      limit
     });
 
     const result = await axios.get(
@@ -57,7 +61,9 @@ const shoppingProductSlice = createSlice({
       })
       .addCase(fetchAllFilteredProducts.fulfilled, (state, action) => {
         state.isLoading = false;
-        state.productList = action.payload.data; // Now payload contains { success, data, totalProducts... }
+        state.productList = action.payload.data;
+        state.totalPages = action.payload.totalPages || 1;
+        state.currentPage = action.payload.currentPage || 1;
       })
       .addCase(fetchAllFilteredProducts.rejected, (state, action) => {
         state.isLoading = false;

@@ -59,7 +59,56 @@ export function AuthButton({ children, isLoading, disabled, ...props }) {
   );
 }
 
+import { useState } from "react";
+import { useDispatch } from "react-redux";
+import { useToast } from "@/components/ui/use-toast";
+import { googleLogin } from "@/store/auth-slice";
+import { signInWithPopup, GoogleAuthProvider } from "firebase/auth";
+import { auth } from "@/firebase";
+
 export function SocialAuth() {
+  const [isLoading, setIsLoading] = useState(false);
+  const dispatch = useDispatch();
+  const { toast } = useToast();
+
+  const handleGoogleLogin = async () => {
+    try {
+      setIsLoading(true);
+      const provider = new GoogleAuthProvider();
+      const result = await signInWithPopup(auth, provider);
+      
+      const user = result.user;
+      
+      // Dispatch action to our backend
+      dispatch(googleLogin({
+        userName: user.displayName,
+        email: user.email,
+        googleId: user.uid,
+        profilePicture: user.photoURL
+      })).then((data) => {
+        if (data?.payload?.success) {
+          toast({
+            title: data?.payload?.message,
+          });
+        } else {
+          toast({
+            title: data?.payload?.message || "Something went wrong",
+            variant: "destructive",
+          });
+        }
+      });
+    } catch (error) {
+      console.error(error);
+      toast({
+        title: "Google Sign-in failed",
+        description: error.message,
+        variant: "destructive",
+      });
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
   return (
     <div className="space-y-6 mt-8">
       <div className="relative">
@@ -72,9 +121,15 @@ export function SocialAuth() {
       </div>
       <Button 
         variant="outline" 
+        onClick={handleGoogleLogin}
+        disabled={isLoading}
         className="w-full h-14 rounded-2xl border-slate-100 bg-slate-50/30 font-bold text-xs uppercase tracking-widest hover:bg-slate-50 transition-all flex items-center justify-center gap-3 text-[#1a233a]"
       >
-        <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" className="w-4 h-4" alt="Google" />
+        {isLoading ? (
+          <Loader2 className="w-4 h-4 animate-spin" />
+        ) : (
+          <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" className="w-4 h-4" alt="Google" />
+        )}
         Continue with Google
       </Button>
     </div>

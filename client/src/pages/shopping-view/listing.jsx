@@ -1,3 +1,4 @@
+import SEO from "../../components/seo";
 import React from "react";
 import ProductDetailsDialog from "@/components/shopping-view/product-details";
 import ProductFilter from "@/components/shopping-view/filter";
@@ -6,6 +7,7 @@ import ProductGrid from "@/components/shopping-view/product-grid";
 import { motion } from "framer-motion";
 import { useListing } from "@/hooks/use-listing";
 import { sortOptions } from "@/config";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
 function ShoppingListing() {
   const {
@@ -23,10 +25,16 @@ function ShoppingListing() {
     filteredProducts,
     handleGetProductDetails,
     handleAddtoCart,
+    dynamicFilterOptions,
+    page,
+    setPage,
+    totalPages,
+    currentPage
   } = useListing();
 
   return (
     <div className="min-h-screen bg-[#F9FAFB] pt-24 md:pt-32">
+      <SEO title="Collections" description="Browse our latest collections of streetwear and formal wear." keywords="streetwear, fashion, mens fashion, collection" />
       <div className="container mx-auto grid grid-cols-1 md:grid-cols-[300px_1fr] gap-12 py-12 px-6">
         <motion.aside
           initial={{ opacity: 0, x: -30 }}
@@ -38,6 +46,7 @@ function ShoppingListing() {
             handleFilter={handleFilter}
             priceRange={priceRange}
             setPriceRange={setPriceRange}
+            filterOptions={dynamicFilterOptions}
           />
         </motion.aside>
 
@@ -55,6 +64,38 @@ function ShoppingListing() {
             handleGetProductDetails={handleGetProductDetails}
             handleAddtoCart={handleAddtoCart}
           />
+          {/* Pagination */}
+          {totalPages > 1 && (
+            <div className="flex justify-center items-center gap-4 pt-10">
+              <button 
+                onClick={() => setPage(p => Math.max(1, p - 1))}
+                disabled={currentPage === 1}
+                className="w-10 h-10 flex items-center justify-center rounded-full bg-white border border-gray-200 disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50 transition-colors shadow-sm"
+              >
+                <ChevronLeft className="w-5 h-5 text-gray-900" />
+              </button>
+              
+              <div className="flex items-center gap-2">
+                {[...Array(totalPages)].map((_, i) => (
+                  <button
+                    key={i}
+                    onClick={() => setPage(i + 1)}
+                    className={`w-10 h-10 flex items-center justify-center rounded-full text-sm font-bold transition-all shadow-sm ${currentPage === i + 1 ? 'bg-gray-900 text-white' : 'bg-white text-gray-600 border border-gray-200 hover:bg-gray-50'}`}
+                  >
+                    {i + 1}
+                  </button>
+                ))}
+              </div>
+
+              <button 
+                onClick={() => setPage(p => Math.min(totalPages, p + 1))}
+                disabled={currentPage === totalPages}
+                className="w-10 h-10 flex items-center justify-center rounded-full bg-white border border-gray-200 disabled:opacity-50 disabled:cursor-not-allowed hover:bg-gray-50 transition-colors shadow-sm"
+              >
+                <ChevronRight className="w-5 h-5 text-gray-900" />
+              </button>
+            </div>
+          )}
         </main>
       </div>
       <ProductDetailsDialog

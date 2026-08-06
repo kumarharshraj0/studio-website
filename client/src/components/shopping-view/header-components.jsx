@@ -55,7 +55,7 @@ export function HeaderUserActions({ user, cartItems, onLogout, onNavigate, openC
               Admin Dashboard
             </DropdownMenuItem>
           )}
-          <DropdownMenuItem onClick={() => onNavigate("/shop/account")} className="cursor-pointer">
+          <DropdownMenuItem onClick={() => onNavigate("/account")} className="cursor-pointer">
             <User className="mr-2 h-4 w-4" />
             Account
           </DropdownMenuItem>

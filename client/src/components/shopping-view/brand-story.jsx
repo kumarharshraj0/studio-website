@@ -16,7 +16,7 @@ function BrandStory() {
       <div className="container relative z-10 mx-auto px-4 text-center">
         <div className="max-w-3xl mx-auto">
           <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white text-xs uppercase tracking-[0.3em] mb-8 animate-fade-in">
-            Est. 2024 — Studio.
+            Est. 2024 — Modish Wear.
           </div>
           <h2 className="text-5xl md:text-7xl font-serif text-white mb-8 leading-tight">
             Crafting Elegance <br />

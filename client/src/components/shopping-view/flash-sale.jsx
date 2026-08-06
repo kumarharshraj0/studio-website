@@ -40,7 +40,7 @@ function FlashSale() {
     <section className="py-24 bg-[#0F172A] overflow-hidden relative">
       {/* Decorative background elements */}
       <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-500/10 rounded-full blur-[120px] -mr-64 -mt-64" />
-      <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-[#A0522D]/10 rounded-full blur-[100px] -ml-32 -mb-32" />
+      <div className="absolute bottom-0 left-0 w-[300px] h-[300px] bg-[#4f46e5]/10 rounded-full blur-[100px] -ml-32 -mb-32" />
 
       <div className="container mx-auto px-10 relative z-10">
         <div className="flex flex-col lg:flex-row items-center justify-between gap-12">

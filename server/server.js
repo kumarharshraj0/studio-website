@@ -8,6 +8,7 @@ const helmet = require("helmet");
 const authRouter = require("./routes/auth/auth-routes");
 const adminProductsRouter = require("./routes/admin/products-routes");
 const adminOrderRouter = require("./routes/admin/order-routes");
+const taxonomyRouter = require("./routes/admin/taxonomy-routes");
 
 const shopProductsRouter = require("./routes/shop/products-routes");
 const shopCartRouter = require("./routes/shop/cart-routes");
@@ -62,6 +63,7 @@ app.use(express.json());
 app.use("/api/auth", authRouter);
 app.use("/api/admin/products", adminProductsRouter);
 app.use("/api/admin/orders", adminOrderRouter);
+app.use("/api/admin/taxonomy", taxonomyRouter);
 
 app.use("/api/shop/products", shopProductsRouter);
 app.use("/api/shop/cart", shopCartRouter);
@@ -76,7 +78,7 @@ app.use("/api/common/feature", commonFeatureRouter);
 
 // Serve static assets in production
 if (process.env.NODE_ENV === "production") {
-  app.use(express.static(path.join(__dirname, "../client/dist")));
+  app.use(express.static(path.join(__dirname, "../client/dist"), { maxAge: "1y" }));
 
   app.get("*", (req, res) => {
     res.sendFile(path.resolve(__dirname, "../client", "dist", "index.html"));

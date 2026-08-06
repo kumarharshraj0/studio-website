@@ -12,7 +12,7 @@ function Newsletter() {
       <div className="container mx-auto px-4 relative z-10">
         <div className="max-w-3xl mx-auto text-center">
           <h2 className="text-2xl md:text-3xl font-outfit font-bold mb-6">
-            Join the Studio Club
+            Join the Modish Wear Club
           </h2>
           <p className="text-gray-400 text-lg mb-10">
             Subscribe to receive updates, access to exclusive deals, and more. 

@@ -19,7 +19,7 @@ export async function processOrder({
 
   if (paymentMethod !== "instant") {
     toast({ title: "Order placed successfully (COD)" });
-    navigate("/shop/account", { state: { activeTab: "orders" } });
+    navigate("/account", { state: { activeTab: "orders" } });
     return;
   }
 
@@ -33,7 +33,7 @@ export async function processOrder({
     key: data.payload.razorpayKeyId,
     amount: data.payload.amount,
     currency: data.payload.currency,
-    name: "Studio Ecommerce",
+    name: "Modish Wear Ecommerce",
     description: "Secure Checkout",
     order_id: data.payload.razorpayOrderId,
     handler: async (response) => {
@@ -46,7 +46,7 @@ export async function processOrder({
 
       const captureRes = await dispatch(capturePayment(paymentData));
       if (captureRes?.payload?.success) {
-        navigate("/shop/account", { state: { activeTab: "orders" } });
+        navigate("/account", { state: { activeTab: "orders" } });
         toast({ title: "Order placed successfully!" });
       }
     },

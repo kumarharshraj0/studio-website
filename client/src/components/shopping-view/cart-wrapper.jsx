@@ -57,7 +57,7 @@ const UserCartWrapper = React.memo(({ cartItems, setOpenCartSheet }) => {
           </div>
           <Button
             onClick={() => {
-              navigate("/shop/checkout");
+              navigate("/checkout");
               setOpenCartSheet(false);
             }}
             className="w-full h-16 rounded-2xl bg-[#0F172A] hover:bg-black text-white font-bold uppercase text-[11px] tracking-[0.2em] flex items-center justify-center gap-4 shadow-2xl transition-all active:scale-[0.98]"

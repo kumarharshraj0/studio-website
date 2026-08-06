@@ -1,3 +1,4 @@
+import SEO from "../../components/seo";
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { 
@@ -63,6 +64,7 @@ function WishlistPage() {
 
   return (
     <div className="bg-[#F9FAFB] min-h-screen py-12 md:py-20">
+      <SEO title="Wishlist" description="Your saved favorite items at Modish Wear." keywords="wishlist, favorite, saved items" />
       <div className="container mx-auto px-4 max-w-6xl">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
           <div>
@@ -136,7 +138,7 @@ function WishlistPage() {
             <h2 className="text-2xl font-bold text-gray-900 uppercase tracking-tight">Your wishlist is empty</h2>
             <p className="text-gray-400 mt-2 mb-8">Save items you love to find them easily here.</p>
             <Button 
-              onClick={() => navigate("/shop/listing")}
+              onClick={() => navigate("/listing")}
               className="px-10 py-6 rounded-2xl bg-gray-900 hover:bg-black font-bold uppercase tracking-widest text-xs"
             >
               Start Exploring

@@ -9,7 +9,7 @@ const initialState = {
 
 export const addToCart = createAsyncThunk(
   "cart/addToCart",
-  async ({ userId, productId, quantity, size }) => {
+  async ({ userId, productId, quantity, size, color }) => {
     const response = await axios.post(
       `${BASE_URL}/api/shop/cart/add`,
       {
@@ -17,6 +17,7 @@ export const addToCart = createAsyncThunk(
         productId,
         quantity,
         size,
+        color
       }
     );
 
@@ -52,9 +53,9 @@ export const fetchCartItems = createAsyncThunk(
 
 export const deleteCartItem = createAsyncThunk(
   "cart/deleteCartItem",
-  async ({ userId, productId, size }) => {
+  async ({ userId, productId, size, color }) => {
     const response = await axios.delete(
-      `${BASE_URL}/api/shop/cart/${userId}/${productId}/${size}`
+      `${BASE_URL}/api/shop/cart/${userId}/${productId}/${size || "undefined"}/${color || "undefined"}`
     );
 
     return response.data;
@@ -63,7 +64,7 @@ export const deleteCartItem = createAsyncThunk(
 
 export const updateCartQuantity = createAsyncThunk(
   "cart/updateCartQuantity",
-  async ({ userId, productId, quantity, size }) => {
+  async ({ userId, productId, quantity, size, color }) => {
     const response = await axios.put(
       `${BASE_URL}/api/shop/cart/update-cart`,
       {
@@ -71,6 +72,7 @@ export const updateCartQuantity = createAsyncThunk(
         productId,
         quantity,
         size,
+        color
       }
     );
 
@@ -83,13 +85,13 @@ const shoppingCartSlice = createSlice({
   initialState,
   reducers: {
     addToCartGuest: (state, action) => {
-      const { product, quantity, size } = action.payload;
+      const { product, quantity, size, color } = action.payload;
       if (!state.cartItems || !state.cartItems.items) {
         state.cartItems = { items: [] };
       }
       
       const index = state.cartItems.items.findIndex(
-        (item) => item.productId === product?._id && item.size === size
+        (item) => item.productId === product?._id && item.size === size && item.color === color
       );
 
       if (index === -1) {
@@ -101,6 +103,7 @@ const shoppingCartSlice = createSlice({
           salePrice: product?.salePrice,
           quantity,
           size,
+          color
         });
       } else {
         state.cartItems.items[index].quantity += quantity;
@@ -108,19 +111,19 @@ const shoppingCartSlice = createSlice({
       localStorage.setItem("cartItems", JSON.stringify(state.cartItems.items));
     },
     deleteCartItemGuest: (state, action) => {
-      const { productId, size } = action.payload;
+      const { productId, size, color } = action.payload;
       if (state.cartItems?.items) {
         state.cartItems.items = state.cartItems.items.filter(
-          (item) => !(item.productId === productId && item.size === size)
+          (item) => !(item.productId === productId && item.size === size && item.color === color)
         );
         localStorage.setItem("cartItems", JSON.stringify(state.cartItems.items));
       }
     },
     updateCartQuantityGuest: (state, action) => {
-      const { productId, quantity, size } = action.payload;
+      const { productId, quantity, size, color } = action.payload;
       if (state.cartItems?.items) {
         const index = state.cartItems.items.findIndex(
-          (item) => item.productId === productId && item.size === size
+          (item) => item.productId === productId && item.size === size && item.color === color
         );
         if (index !== -1) {
           state.cartItems.items[index].quantity = quantity;

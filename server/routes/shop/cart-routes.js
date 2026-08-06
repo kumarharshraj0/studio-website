@@ -14,6 +14,6 @@ router.post("/add", addToCart);
 router.post("/sync", syncCart);
 router.get("/get/:userId", fetchCartItems);
 router.put("/update-cart", updateCartItemQty);
-router.delete("/:userId/:productId/:size", deleteCartItem);
+router.delete("/:userId/:productId/:size/:color", deleteCartItem);
 
 module.exports = router;

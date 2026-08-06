@@ -11,7 +11,7 @@ const FilterBar = React.memo(({ keyword, setKeyword, sort, sortOptions, handleSo
         <div className="flex items-center gap-4">
           <h1 className="text-2xl md:text-4xl tracking-tight whitespace-nowrap">
             <span className="font-normal text-gray-400 uppercase">Browse</span>{" "}
-            <span className="font-semibold text-gray-900 uppercase">Studio</span>
+            <span className="font-semibold text-gray-900 uppercase">Modish Wear</span>
           </h1>
           <div className="h-[1px] w-12 md:w-24 bg-gray-900 opacity-20 hidden md:block" />
         </div>

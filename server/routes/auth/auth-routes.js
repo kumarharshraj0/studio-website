@@ -5,12 +5,14 @@ const {
   logoutUser,
   authMiddleware,
   refreshToken,
+  googleLogin,
 } = require("../../controllers/auth/auth-controller");
 
 const router = express.Router();
 
 router.post("/register", registerUser);
 router.post("/login", loginUser);
+router.post("/google", googleLogin);
 router.post("/logout", logoutUser);
 router.post("/refresh-token", refreshToken);
 router.get("/check-auth", authMiddleware, (req, res) => {

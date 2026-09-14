@@ -1,6 +1,6 @@
 import React from "react";
 import { StarIcon, ChevronRight } from "lucide-react";
-import { Dialog, DialogContent } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { useDispatch } from "react-redux";
 import { setProductDetails } from "@/store/shop/products-slice";
 import { useProductDetails } from "@/hooks/use-product-details";
@@ -20,6 +20,8 @@ function ProductDetailsDialog({ open, setOpen, productDetails }) {
   return (
     <Dialog open={open} onOpenChange={() => { setOpen(false); dispatch(setProductDetails()); }}>
       <DialogContent className="sm:max-w-[98vw] lg:max-w-[1250px] p-0 bg-white border-none shadow-[0_50px_100px_rgba(0,0,0,0.15)] overflow-y-auto max-h-[95vh] rounded-[2.5rem]">
+        <DialogTitle className="sr-only">{productDetails?.title || "Product Details"}</DialogTitle>
+        <DialogDescription className="sr-only">View details, reviews, and purchase options for {productDetails?.title || "this product"}.</DialogDescription>
         <div className="px-10 pt-10 flex items-center gap-2 text-[10px] font-bold text-gray-400 uppercase tracking-widest font-outfit">
            <span>Home</span> <ChevronRight className="w-3 h-3" /> <span>Shop</span> <ChevronRight className="w-3 h-3" /> 
            <span className="text-gray-900">{productDetails?.title}</span>

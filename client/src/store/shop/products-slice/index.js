@@ -13,7 +13,6 @@ const initialState = {
 export const fetchAllFilteredProducts = createAsyncThunk(
   "/products/fetchAllProducts",
   async ({ filterParams, sortParams, minPrice, maxPrice, keyword, page = 1, limit = 8 }) => {
-    console.log(fetchAllFilteredProducts, "fetchAllFilteredProducts");
 
     const query = new URLSearchParams({
       ...filterParams,
@@ -28,8 +27,6 @@ export const fetchAllFilteredProducts = createAsyncThunk(
     const result = await axios.get(
       `${BASE_URL}/api/shop/products/get?${query}`
     );
-
-    console.log(result);
 
     return result?.data;
   }

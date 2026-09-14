@@ -5,7 +5,7 @@ export function cn(...inputs) {
   return twMerge(clsx(inputs))
 }
 
-export function optimizeImageUrl(url, width = 500) {
+export function optimizeImageUrl(url, width = 300) {
   if (!url) return "";
 
   // Handle Cloudinary
@@ -20,7 +20,7 @@ export function optimizeImageUrl(url, width = 500) {
   if (url.includes("unsplash.com")) {
     // Remove existing width/quality params and add optimized ones
     const baseUrl = url.split("?")[0];
-    return `${baseUrl}?auto=format&fit=crop&q=80&w=${width}`;
+    return `${baseUrl}?auto=format&fit=crop&q=60&w=${width}`;
   }
 
   return url;

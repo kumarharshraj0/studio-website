@@ -22,11 +22,11 @@ const ShoppingHeader = React.memo(() => {
         setShowAnnouncement={setShowAnnouncement} 
       />
 
-      <header className={`pointer-events-auto transition-all duration-700 ease-in-out mt-4 md:mt-6 mx-auto w-[94%] md:w-[92%] lg:w-[94%] xl:w-[88%] 2xl:w-[85%] max-w-7xl rounded-[2rem] border border-white/20 shadow-[0_20px_50px_rgba(0,0,0,0.15)] overflow-hidden ${
-        isScrolled ? "h-16 bg-white/10 backdrop-blur-2xl" : "h-20 bg-white/5 backdrop-blur-2xl"
+      <header className={`pointer-events-auto transition-all duration-700 ease-in-out mt-1 md:mt-6 mx-auto w-[94%] md:w-[92%] lg:w-[94%] xl:w-[88%] 2xl:w-[85%] max-w-7xl rounded-[2rem] border border-white/20 shadow-[0_20px_50px_rgba(0,0,0,0.15)] overflow-hidden ${
+        isScrolled ? "h-14 bg-white/10 backdrop-blur-2xl" : "h-16 bg-white/5 backdrop-blur-2xl"
       }`}>
         <div className="h-full flex items-center justify-between px-6 md:px-10 lg:px-12">
-          <Link to="/home" className="group">
+          <Link to="/" className="group">
             <span className="text-2xl font-serif font-bold tracking-[-0.05em] text-gray-900 transition-transform duration-500 group-hover:scale-105 inline-block">
               MODISH<span className="text-[#4f46e5]">.</span>
             </span>

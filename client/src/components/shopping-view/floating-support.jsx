@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 
 export default function FloatingSupport() {
   return (
-    <div className="fixed bottom-10 right-10 z-[100] flex flex-col items-end gap-6">
+    <div className="fixed bottom-24 right-4 md:bottom-10 md:right-10 z-[100] flex flex-col items-end gap-6">
       <motion.a
         href="https://wa.me/917838582782"
         target="_blank"

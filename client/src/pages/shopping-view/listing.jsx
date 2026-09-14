@@ -8,6 +8,7 @@ import { motion } from "framer-motion";
 import { useListing } from "@/hooks/use-listing";
 import { sortOptions } from "@/config";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { Sheet, SheetContent } from "@/components/ui/sheet";
 
 function ShoppingListing() {
   const {
@@ -32,14 +33,16 @@ function ShoppingListing() {
     currentPage
   } = useListing();
 
+  const [isMobileFilterOpen, setIsMobileFilterOpen] = React.useState(false);
+
   return (
     <div className="min-h-screen bg-[#F9FAFB] pt-24 md:pt-32">
       <SEO title="Collections" description="Browse our latest collections of streetwear and formal wear." keywords="streetwear, fashion, mens fashion, collection" />
-      <div className="container mx-auto grid grid-cols-1 md:grid-cols-[300px_1fr] gap-12 py-12 px-6">
+      <div className="container mx-auto grid grid-cols-1 lg:grid-cols-[300px_1fr] gap-12 py-12 px-6">
         <motion.aside
           initial={{ opacity: 0, x: -30 }}
           animate={{ opacity: 1, x: 0 }}
-          className="hidden md:block"
+          className="hidden lg:block"
         >
           <ProductFilter
             filters={filters}
@@ -58,6 +61,7 @@ function ShoppingListing() {
             sortOptions={sortOptions}
             handleSort={handleSort}
             filteredProducts={filteredProducts}
+            onFilterClick={() => setIsMobileFilterOpen(true)}
           />
           <ProductGrid
             filteredProducts={filteredProducts}
@@ -103,6 +107,17 @@ function ShoppingListing() {
         setOpen={setOpenDetailsDialog}
         productDetails={productDetails}
       />
+      <Sheet open={isMobileFilterOpen} onOpenChange={setIsMobileFilterOpen}>
+        <SheetContent side="left" className="w-[300px] sm:w-[350px] overflow-y-auto bg-white p-6">
+          <ProductFilter
+            filters={filters}
+            handleFilter={handleFilter}
+            priceRange={priceRange}
+            setPriceRange={setPriceRange}
+            filterOptions={dynamicFilterOptions}
+          />
+        </SheetContent>
+      </Sheet>
     </div>
   );
 }

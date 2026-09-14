@@ -2,7 +2,12 @@ import React from "react";
 import { ShoppingBag } from "lucide-react";
 
 export default function ProductImageGallery({ productDetails, mainImage, setMainImage }) {
-  const images = [productDetails?.image, productDetails?.image2, productDetails?.image3].filter(Boolean);
+  const images = Array.from(
+    new Set([
+      productDetails?.image,
+      ...(productDetails?.images?.map((img) => img.url) || []),
+    ].filter(Boolean))
+  );
 
   return (
     <div className="p-8 md:p-12 lg:pr-6">

@@ -4,19 +4,19 @@ import { motion } from 'framer-motion';
 const occasions = [
   {
     title: "Casual Everyday",
-    image: "https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&q=80&w=600",
+    image: "https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&q=60&w=400",
     description: "Effortless styles for your daily routine, combining comfort and modern aesthetics.",
     link: "/listing"
   },
   {
     title: "Office & Formal",
-    image: "https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?auto=format&fit=crop&q=80&w=600",
+    image: "https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?auto=format&fit=crop&q=60&w=400",
     description: "Command the room with our sharp, professionally tailored formal wear collection.",
     link: "/listing"
   },
   {
     title: "Evening & Party",
-    image: "https://images.unsplash.com/photo-1566753323558-f4e0952af115?auto=format&fit=crop&q=80&w=600",
+    image: "https://images.unsplash.com/photo-1566753323558-f4e0952af115?auto=format&fit=crop&q=60&w=400",
     description: "Stand out in the crowd with glamorous outfits designed for special nights.",
     link: "/listing"
   }
@@ -50,6 +50,10 @@ function ShopByOccasion({ navigate }) {
                 src={occasion.image} 
                 alt={occasion.title} 
                 className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
+                loading="lazy"
+                width={400}
+                height={450}
+                decoding="async"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent flex flex-col justify-end p-8">
                 <div className="transform transition-transform duration-500 group-hover:-translate-y-4">

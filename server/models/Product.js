@@ -3,6 +3,12 @@ const mongoose = require("mongoose");
 const ProductSchema = new mongoose.Schema(
   {
     image: String,
+    images: [
+      {
+        url: String,
+        color: String,
+      },
+    ],
     title: { type: String, index: true },
     description: String,
     category: { type: String, index: true },

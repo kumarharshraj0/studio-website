@@ -4,21 +4,15 @@ function CheckAuth({ isAuthenticated, user, children }) {
   const location = useLocation();
 
   const isGuestAllowedPath =
+    location.pathname === "/" ||
     location.pathname.includes("/login") ||
     location.pathname.includes("/register") ||
-    location.pathname.includes("/home") ||
     location.pathname.includes("/listing") ||
     location.pathname.includes("/search");
 
   if (location.pathname === "/") {
-    if (!isAuthenticated) {
-      return <Navigate to="/home" />;
-    } else {
-      if (user?.role === "admin") {
-        return <Navigate to="/admin/dashboard" />;
-      } else {
-        return <Navigate to="/home" />;
-      }
+    if (isAuthenticated && user?.role === "admin") {
+      return <Navigate to="/admin/dashboard" />;
     }
   }
 
@@ -34,7 +28,7 @@ function CheckAuth({ isAuthenticated, user, children }) {
     if (user?.role === "admin") {
       return <Navigate to="/admin/dashboard" />;
     } else {
-      return <Navigate to="/home" />;
+      return <Navigate to="/" />;
     }
   }
 

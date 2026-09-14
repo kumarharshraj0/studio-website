@@ -20,7 +20,6 @@ import { Fragment, useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
 const initialState = {
-  image: null,
   title: "",
   description: "",
   category: "",
@@ -29,13 +28,15 @@ const initialState = {
   salePrice: "",
   totalStock: "",
   averageReview: 0,
+  colors: "",
+  sizes: "",
 };
 
 function AdminProducts() {
   const [openCreateProductsSheet, setOpenCreateProductsSheet] = useState(false);
   const [formData, setFormData] = useState(initialState);
   const [imageFile, setImageFile] = useState(null);
-  const [uploadedImageUrl, setUploadedImageUrl] = useState("");
+  const [uploadedImages, setUploadedImages] = useState([]);
   const [imageLoadingState, setImageLoadingState] = useState(false);
   const [currentEditedId, setCurrentEditedId] = useState(null);
 
@@ -46,29 +47,39 @@ function AdminProducts() {
   function onSubmit(event) {
     event.preventDefault();
 
+    const processedFormData = { ...formData };
+    if (typeof processedFormData.colors === "string") {
+      processedFormData.colors = processedFormData.colors.split(",").map((c) => c.trim().toLowerCase()).filter(Boolean);
+    }
+    if (typeof processedFormData.sizes === "string") {
+      processedFormData.sizes = processedFormData.sizes.split(",").map((s) => s.trim().toUpperCase()).filter(Boolean);
+    }
+    const processedImages = uploadedImages.map(img => ({...img, color: (img.color || "").toLowerCase()}));
+
     currentEditedId !== null
       ? dispatch(
           editProduct({
             id: currentEditedId,
             formData: {
-              ...formData,
-              image: uploadedImageUrl,
+              ...processedFormData,
+              images: processedImages,
+              image: processedImages.length > 0 ? processedImages[0].url : "",
             },
           })
         ).then((data) => {
-          console.log(data, "edit");
-
           if (data?.payload?.success) {
             dispatch(fetchAllProducts());
             setFormData(initialState);
             setOpenCreateProductsSheet(false);
             setCurrentEditedId(null);
+            setUploadedImages([]);
           }
         })
       : dispatch(
           addNewProduct({
-            ...formData,
-            image: uploadedImageUrl,
+            ...processedFormData,
+            images: processedImages,
+            image: processedImages.length > 0 ? processedImages[0].url : "",
           })
         ).then((data) => {
           if (data?.payload?.success) {
@@ -76,6 +87,7 @@ function AdminProducts() {
             setOpenCreateProductsSheet(false);
             setImageFile(null);
             setFormData(initialState);
+            setUploadedImages([]);
             toast({
               title: "Product add successfully",
             });
@@ -93,7 +105,7 @@ function AdminProducts() {
 
   function isFormValid() {
     return Object.keys(formData)
-      .filter((currentKey) => currentKey !== "averageReview")
+      .filter((currentKey) => currentKey !== "averageReview" && currentKey !== "colors" && currentKey !== "sizes")
       .map((key) => formData[key] !== "")
       .every((item) => item);
   }
@@ -101,8 +113,6 @@ function AdminProducts() {
   useEffect(() => {
     dispatch(fetchAllProducts());
   }, [dispatch]);
-
-  console.log(formData, "productList");
 
   return (
     <Fragment>
@@ -115,12 +125,27 @@ function AdminProducts() {
         {productList && productList.length > 0
           ? productList.map((productItem) => (
               <AdminProductTile
-                setFormData={setFormData}
+                key={productItem._id}
+                setFormData={(data) => {
+                  setFormData({
+                    ...data,
+                    colors: Array.isArray(data.colors) ? data.colors.join(", ") : "",
+                    sizes: Array.isArray(data.sizes) ? data.sizes.join(", ") : "",
+                  });
+                }}
                 setOpenCreateProductsSheet={setOpenCreateProductsSheet}
                 setCurrentEditedId={setCurrentEditedId}
                 product={productItem}
                 handleDelete={handleDelete}
-                setUploadedImageUrl={setUploadedImageUrl}
+                setUploadedImageUrl={(url) => {
+                   if (productItem.images && productItem.images.length > 0) {
+                     setUploadedImages(productItem.images);
+                   } else if (url) {
+                     setUploadedImages([{ url, color: "" }]);
+                   } else {
+                     setUploadedImages([]);
+                   }
+                }}
               />
             ))
           : null}
@@ -131,7 +156,7 @@ function AdminProducts() {
           setOpenCreateProductsSheet(false);
           setCurrentEditedId(null);
           setFormData(initialState);
-          setUploadedImageUrl("");
+          setUploadedImages([]);
         }}
       >
         <SheetContent side="right" className="overflow-auto">
@@ -143,8 +168,8 @@ function AdminProducts() {
           <ProductImageUpload
             imageFile={imageFile}
             setImageFile={setImageFile}
-            uploadedImageUrl={uploadedImageUrl}
-            setUploadedImageUrl={setUploadedImageUrl}
+            uploadedImages={uploadedImages}
+            setUploadedImages={setUploadedImages}
             setImageLoadingState={setImageLoadingState}
             imageLoadingState={imageLoadingState}
             isEditMode={currentEditedId !== null}

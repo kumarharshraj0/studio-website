@@ -1,6 +1,7 @@
 import React from "react";
 import { Button } from "@/components/ui/button";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import AnimatedHeading from "../common/animated-heading";
 import { brandsWithIcon } from "@/config";
 
 const brandBgColors = [
@@ -16,7 +17,10 @@ const BrandsSlider = React.memo(({ brandScrollRef, scroll, navigate }) => {
         <div className="relative flex items-center justify-center mb-12">
            <div className="text-center space-y-1">
               <p className="text-[10px] font-bold text-gray-400 uppercase tracking-[0.3em]">Curated Partners</p>
-              <h2 className="text-3xl md:text-4xl font-outfit font-normal text-gray-900 tracking-tight">Shop by Brand</h2>
+              <AnimatedHeading 
+                text="Shop by Brand" 
+                className="text-3xl md:text-4xl font-outfit font-normal text-gray-900 tracking-tight" 
+              />
            </div>
            <div className="absolute right-0 hidden md:flex gap-2">
               <Button variant="outline" size="icon" onClick={() => scroll(brandScrollRef, 'left')} className="h-10 w-10 md:h-12 md:w-12 rounded-full border-gray-100 text-gray-400 bg-white shadow-sm hover:text-gray-900 transition-all"><ChevronLeft className="w-5 h-5 md:w-6 md:h-6" /></Button>

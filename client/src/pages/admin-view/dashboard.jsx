@@ -1,8 +1,10 @@
 import ProductImageUpload from "@/components/admin-view/image-upload";
 import { Button } from "@/components/ui/button";
-import { addFeatureImage, getFeatureImages } from "@/store/common-slice";
+import { addFeatureImage, getFeatureImages, deleteFeatureImage } from "@/store/common-slice";
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
+import { Trash2 } from "lucide-react";
+import { useToast } from "@/components/ui/use-toast";
 
 function AdminDashboard() {
   const [imageFile, setImageFile] = useState(null);
@@ -10,6 +12,7 @@ function AdminDashboard() {
   const [imageLoadingState, setImageLoadingState] = useState(false);
   const dispatch = useDispatch();
   const { featureImageList } = useSelector((state) => state.commonFeature);
+  const { toast } = useToast();
 
   console.log(uploadedImageUrl, "uploadedImageUrl");
 
@@ -19,6 +22,17 @@ function AdminDashboard() {
         dispatch(getFeatureImages());
         setImageFile(null);
         setUploadedImageUrl("");
+      }
+    });
+  }
+
+  function handleDeleteFeatureImage(id) {
+    dispatch(deleteFeatureImage(id)).then((data) => {
+      if (data?.payload?.success) {
+        dispatch(getFeatureImages());
+        toast({
+          title: "Image deleted successfully",
+        });
       }
     });
   }
@@ -47,11 +61,19 @@ function AdminDashboard() {
       <div className="flex flex-col gap-4 mt-5">
         {featureImageList && featureImageList.length > 0
           ? featureImageList.map((featureImgItem) => (
-              <div className="relative">
+              <div key={featureImgItem._id} className="relative group">
                 <img
                   src={featureImgItem.image}
-                  className="w-full h-[300px] object-cover rounded-t-lg"
+                  className="w-full h-[300px] object-cover rounded-t-lg transition-all duration-300 group-hover:brightness-75"
                 />
+                <Button
+                  onClick={() => handleDeleteFeatureImage(featureImgItem._id)}
+                  variant="destructive"
+                  size="icon"
+                  className="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+                >
+                  <Trash2 className="w-5 h-5" />
+                </Button>
               </div>
             ))
           : null}

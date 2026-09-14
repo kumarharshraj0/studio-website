@@ -2,6 +2,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import { testimonials } from "@/config/testimonials";
 import { Star, CheckCircle } from "lucide-react";
+import AnimatedHeading from "@/components/common/animated-heading";
 
 export default function Testimonials() {
   return (
@@ -14,10 +15,10 @@ export default function Testimonials() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <h2 className="text-4xl md:text-5xl font-outfit font-bold text-gray-900 mb-6">
-              Voices of our <br />
-              <span className="text-gray-400 font-serif italic">Community.</span>
-            </h2>
+            <AnimatedHeading 
+              text="Voices of our Community." 
+              className="text-4xl md:text-5xl font-outfit font-bold text-gray-900 mb-6 text-center justify-center" 
+            />
             <div className="w-20 h-1 bg-black mx-auto mb-6"></div>
             <p className="text-lg text-gray-600">
               Hear from our global community about their experience with our curated collections.
@@ -54,6 +55,10 @@ export default function Testimonials() {
                     src={item.avatar}
                     alt={item.name}
                     className="w-14 h-14 rounded-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500 ring-2 ring-transparent group-hover:ring-black/5"
+                    loading="lazy"
+                    width={56}
+                    height={56}
+                    decoding="async"
                   />
                   <div className="absolute -bottom-1 -right-1 bg-white rounded-full p-0.5">
                     <CheckCircle className="w-4 h-4 text-green-500 fill-green-50" />

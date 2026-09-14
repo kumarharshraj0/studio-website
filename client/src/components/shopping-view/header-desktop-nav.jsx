@@ -14,7 +14,7 @@ const DesktopNav = React.memo(({ pathname }) => {
             if (item.path.includes("listing")) import("../../pages/shopping-view/listing");
             if (item.path.includes("checkout")) import("../../pages/shopping-view/checkout");
             if (item.path.includes("account")) import("../../pages/shopping-view/account");
-            if (item.path.includes("home")) import("../../pages/shopping-view/home");
+            if (item.path === "/") import("../../pages/shopping-view/home");
           }}
           className={`relative text-[10px] font-bold uppercase tracking-[0.12em] xl:tracking-[0.3em] transition-all duration-500 py-1 ${
             pathname === item.path ? "text-gray-900" : "text-gray-600 hover:text-gray-900"

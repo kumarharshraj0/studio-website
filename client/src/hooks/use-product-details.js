@@ -27,6 +27,17 @@ export function useProductDetails(productDetails) {
     }
   }, [productDetails, dispatch]);
 
+  useEffect(() => {
+    if (selectedColor && productDetails?.images) {
+      const matchingImg = productDetails.images.find(
+        (img) => img.color && img.color.toLowerCase() === selectedColor.toLowerCase()
+      );
+      if (matchingImg && matchingImg.url) {
+        setMainImage(matchingImg.url);
+      }
+    }
+  }, [selectedColor, productDetails]);
+
   const handleAddReview = useCallback(() => {
     if (!isAuthenticated) {
       toast({ title: "Please login to add a review", variant: "destructive" });

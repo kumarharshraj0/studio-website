@@ -2,12 +2,12 @@ import React from "react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem } from "@/components/ui/dropdown-menu";
-import { ArrowUpDown, Search, X } from "lucide-react";
+import { ArrowUpDown, Search, X, Filter } from "lucide-react";
 
-const FilterBar = React.memo(({ keyword, setKeyword, sort, sortOptions, handleSort, filteredProducts }) => {
+const FilterBar = React.memo(({ keyword, setKeyword, sort, sortOptions, handleSort, filteredProducts, onFilterClick }) => {
   return (
     <div className="space-y-8 pb-8 border-b border-gray-100">
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-6">
         <div className="flex items-center gap-4">
           <h1 className="text-2xl md:text-4xl tracking-tight whitespace-nowrap">
             <span className="font-normal text-gray-400 uppercase">Browse</span>{" "}
@@ -15,9 +15,10 @@ const FilterBar = React.memo(({ keyword, setKeyword, sort, sortOptions, handleSo
           </h1>
           <div className="h-[1px] w-12 md:w-24 bg-gray-900 opacity-20 hidden md:block" />
         </div>
-        {/* Search Input */}
-        <div className="relative flex-1 max-w-md">
-          <div className="relative group">
+        <div className="flex flex-col sm:flex-row items-center gap-4 w-full xl:w-auto flex-1 xl:justify-end">
+          {/* Search Input */}
+          <div className="relative flex-1 w-full max-w-md">
+            <div className="relative group">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-gray-400 group-focus-within:text-gray-900 transition-colors" />
             <Input
               value={keyword}
@@ -36,7 +37,15 @@ const FilterBar = React.memo(({ keyword, setKeyword, sort, sortOptions, handleSo
           </div>
         </div>
         {/* Sort Dropdown */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 w-full sm:w-auto">
+          <Button
+            variant="outline"
+            className="lg:hidden h-12 rounded-2xl border-gray-200 font-semibold text-[11px] flex items-center gap-2 px-4 uppercase tracking-wider bg-white shadow-sm"
+            onClick={onFilterClick}
+          >
+            <Filter className="w-3.5 h-3.5" />
+            Filters
+          </Button>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button
@@ -61,6 +70,7 @@ const FilterBar = React.memo(({ keyword, setKeyword, sort, sortOptions, handleSo
               </DropdownMenuRadioGroup>
             </DropdownMenuContent>
           </DropdownMenu>
+        </div>
         </div>
       </div>
       {/* Results Count */}

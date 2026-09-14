@@ -44,8 +44,8 @@ export function useListing() {
 
   const dynamicFilterOptions = useMemo(() => {
     return {
-      category: categories.map(c => ({ id: c.id, label: c.name })),
-      brand: brands.map(b => ({ id: b.id, label: b.name }))
+      category: categories?.map(c => ({ id: c.id, label: c.name })) || [],
+      brand: brands?.map(b => ({ id: b.id, label: b.name })) || []
     };
   }, [categories, brands]);
 

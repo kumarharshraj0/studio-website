@@ -1,0 +1,15 @@
+/* /index.html   200
+
+# Cache static assets for 1 year
+/assets/* 31536000
+/*.css 31536000
+/*.js 31536000
+
+# Cache images
+/categories/* 2592000
+/brands/* 2592000
+/offers/* 2592000
+/banners/* 2592000
+
+# Don't cache index.html
+/index.html 0

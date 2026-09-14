@@ -13,46 +13,17 @@ export default function MobileNav({
 }) {
   return (
     <div className="flex lg:hidden items-center gap-6">
-      <button onClick={() => navigate('/wishlist')} className="relative text-gray-900">
+      <button onClick={() => navigate('/wishlist')} className="relative text-gray-900" aria-label="Wishlist">
         <Heart className={`w-5.5 h-5.5 ${wishlistItems?.items?.length > 0 ? "fill-[#4f46e5] text-[#4f46e5]" : "stroke-[1.6]"}`} />
         <span className="absolute -top-1 -right-1 h-3.5 w-3.5 bg-[#4f46e5] text-white text-[7px] font-bold rounded-full flex items-center justify-center">
           {wishlistItems?.items?.length || 0}
         </span>
       </button>
 
-      <Sheet open={openCartSheet} onOpenChange={() => setOpenCartSheet(false)}>
-        <button onClick={() => setOpenCartSheet(true)} className="relative text-gray-900 active:scale-90 transition-transform">
-          <ShoppingCart className="w-5.5 h-5.5 stroke-[1.6]" />
-          <span className="absolute -top-1 -right-1 h-4 w-4 bg-gray-900 text-white text-[8px] font-bold rounded-full flex items-center justify-center">
-            {cartItems?.items?.length || 0}
-          </span>
-        </button>
-        <UserCartWrapper cartItems={cartItems} setOpenCartSheet={setOpenCartSheet} />
-      </Sheet>
 
-      <button 
-        onClick={() => navigate(isAuthenticated ? "/account" : "/auth/login")}
-        className="active:scale-90 transition-transform group"
-      >
-        {isAuthenticated ? (
-          <div className="flex items-center gap-2">
-            <Avatar className="h-9 w-9 border-2 border-white shadow-md transition-all duration-500 group-hover:border-gray-900/10">
-              <AvatarFallback className="bg-gray-900 text-white font-bold text-[11px]">
-                {user?.userName?.[0]?.toUpperCase()}
-              </AvatarFallback>
-            </Avatar>
-            <ChevronDown className="w-3.5 h-3.5 text-gray-400 transition-transform" />
-          </div>
-        ) : (
-          <div className="h-9 w-9 rounded-full bg-white shadow-sm border border-gray-100 flex items-center justify-center text-gray-400 group-hover:text-gray-900 transition-colors">
-            <User className="w-5 h-5 stroke-[1.5]" />
-          </div>
-        )}
-      </button>
-      
       <Sheet>
         <SheetTrigger asChild>
-          <button className="text-gray-900 focus:outline-none h-10 w-10 flex items-center justify-center rounded-xl bg-gray-50 active:scale-90 transition-all">
+          <button className="text-gray-900 focus:outline-none h-10 w-10 flex items-center justify-center rounded-xl bg-gray-50 active:scale-90 transition-all" aria-label="Menu">
             <Menu className="h-6 w-6" />
           </button>
         </SheetTrigger>
@@ -61,7 +32,7 @@ export default function MobileNav({
               <span className="text-2xl font-serif font-bold tracking-[-0.05em] text-gray-900 transition-transform duration-500 group-hover:scale-105 inline-block">
                 MODISH<span className="text-[#4f46e5]">.</span>
               </span>
-              <SheetClose className="h-12 w-12 rounded-2xl bg-gray-50 flex items-center justify-center text-gray-400 hover:text-gray-900 transition-colors">
+              <SheetClose className="h-12 w-12 rounded-2xl bg-gray-50 flex items-center justify-center text-gray-400 hover:text-gray-900 transition-colors" aria-label="Close menu">
                 <X className="w-5 h-5" />
               </SheetClose>
            </div>
@@ -85,9 +56,9 @@ export default function MobileNav({
                  <div className="space-y-4">
                     <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest">Connect with Modish Wear</p>
                     <div className="flex gap-6">
-                       <a href="#" className="h-12 w-12 rounded-2xl bg-gray-50 flex items-center justify-center text-gray-400 hover:bg-gray-900 hover:text-white transition-all"><Instagram className="w-5 h-5" /></a>
-                       <a href="#" className="h-12 w-12 rounded-2xl bg-gray-50 flex items-center justify-center text-gray-400 hover:bg-gray-900 hover:text-white transition-all"><Twitter className="w-5 h-5" /></a>
-                       <a href="#" className="h-12 w-12 rounded-2xl bg-gray-50 flex items-center justify-center text-gray-400 hover:bg-gray-900 hover:text-white transition-all"><Facebook className="w-5 h-5" /></a>
+                       <a href="#" className="h-12 w-12 rounded-2xl bg-gray-50 flex items-center justify-center text-gray-400 hover:bg-gray-900 hover:text-white transition-all" aria-label="Instagram"><Instagram className="w-5 h-5" /></a>
+                       <a href="#" className="h-12 w-12 rounded-2xl bg-gray-50 flex items-center justify-center text-gray-400 hover:bg-gray-900 hover:text-white transition-all" aria-label="Twitter"><Twitter className="w-5 h-5" /></a>
+                       <a href="#" className="h-12 w-12 rounded-2xl bg-gray-50 flex items-center justify-center text-gray-400 hover:bg-gray-900 hover:text-white transition-all" aria-label="Facebook"><Facebook className="w-5 h-5" /></a>
                     </div>
                  </div>
 

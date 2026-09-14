@@ -1,12 +1,12 @@
 import { Instagram } from "lucide-react";
 
 const instaPosts = [
-  "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&q=80&w=400",
-  "https://images.unsplash.com/photo-1529139572765-39730b0ef1e1?auto=format&fit=crop&q=80&w=400",
-  "https://images.unsplash.com/photo-1492707892479-7bc8d5a4ee93?auto=format&fit=crop&q=80&w=400",
-  "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&q=80&w=400",
-  "https://images.unsplash.com/photo-1539109132314-34a9c615129c?auto=format&fit=crop&q=80&w=400",
-  "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&q=80&w=400",
+  "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&q=60&w=300",
+  "https://images.unsplash.com/photo-1529139572765-39730b0ef1e1?auto=format&fit=crop&q=60&w=300",
+  "https://images.unsplash.com/photo-1492707892479-7bc8d5a4ee93?auto=format&fit=crop&q=60&w=300",
+  "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&q=60&w=300",
+  "https://images.unsplash.com/photo-1539109132314-34a9c615129c?auto=format&fit=crop&q=60&w=300",
+  "https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&q=60&w=300",
 ];
 
 function InstagramFeed() {

@@ -78,4 +78,8 @@ module.exports = {
     },
   },
   plugins: [require("tailwindcss-animate")],
+  corePlugins: {
+    textOpacity: false,
+    borderOpacity: false,
+  }
 }

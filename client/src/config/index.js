@@ -99,13 +99,27 @@ export const addProductFormElements = [
     type: "number",
     placeholder: "Enter total stock",
   },
+  {
+    label: "Colors",
+    name: "colors",
+    componentType: "input",
+    type: "text",
+    placeholder: "Enter colors (comma separated)",
+  },
+  {
+    label: "Sizes",
+    name: "sizes",
+    componentType: "input",
+    type: "text",
+    placeholder: "Enter sizes (comma separated)",
+  },
 ];
 
 export const shoppingViewHeaderMenuItems = [
   {
     id: "home",
     label: "Home",
-    path: "/home",
+    path: "/",
   },
   {
     id: "products",
@@ -214,11 +228,11 @@ export const addressFormControls = [
 ];
 
 export const categoriesWithIcon = [
-  { id: "cargo", label: "Cargo", image: "/categories/cargo.png" },
-  { id: "shirts", label: "Shirts", image: "/categories/shirts.png" },
-  { id: "knitwear", label: "Knitwear", image: "/categories/knitwear.png" },
-  { id: "footwear", label: "Footwear", image: "/categories/footwear.png" },
-  { id: "denim", label: "Denim", image: "/categories/denim.png" },
+  { id: "cargo", label: "Cargo", image: "/categories/cargo.webp" },
+  { id: "shirts", label: "Shirts", image: "/categories/shirts.webp" },
+  { id: "knitwear", label: "Knitwear", image: "/categories/knitwear.webp" },
+  { id: "footwear", label: "Footwear", image: "/categories/footwear.webp" },
+  { id: "denim", label: "Denim", image: "/categories/denim.webp" },
 ];
 
 export const brandsWithIcon = [
@@ -235,12 +249,12 @@ export const offersData = [
     id: 1,
     title: "Summer Collection 2024",
     description: "Get up to 50% off on all summer essentials.",
-    image: "/offers/summer.png",
+    image: "/offers/summer.webp",
   },
   {
     id: 2,
     title: "Premium Footwear",
     description: "Step into style with our latest footwear range.",
-    image: "/offers/footwear.png",
+    image: "/offers/footwear.webp",
   },
 ];

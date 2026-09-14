@@ -2,13 +2,27 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/modish-logo.png" />
+    <link rel="icon" type="image/webp" href="/modish-logo.webp" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
     <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript>
+      <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    </noscript>
+    <style>
+      /* Only essential styles for above-fold content */
+      html, body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif; }
+      body { background: #fff; color: #000; }
+      #root { display: flex; flex-direction: column; min-height: 100vh; }
+      header { background: #fff; padding: 1rem; border-bottom: 1px solid #eee; }
+      img { max-width: 100%; height: auto; }
+      .hero { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 50vh; display: flex; align-items: center; justify-content: center; }
+      .skeleton { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+      @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+    </style>
     
     <!-- Primary Meta Tags -->
     <title>Modish Wear | Premium Streetwear & Casuals in Delhi</title>
@@ -21,14 +35,14 @@
     <meta property="og:url" content="https://modishwear.in/" />
     <meta property="og:title" content="Modish Wear | Premium Streetwear & Casuals" />
     <meta property="og:description" content="Discover trendy and seasonal collections for formal and casual wear. Visit us at Avantika Chowk, Rohini." />
-    <meta property="og:image" content="/modish-logo.png" />
+    <meta property="og:image" content="/modish-logo.webp" />
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image" />
     <meta property="twitter:url" content="https://modishwear.in/" />
     <meta property="twitter:title" content="Modish Wear | Premium Streetwear & Casuals" />
     <meta property="twitter:description" content="Discover trendy and seasonal collections for formal and casual wear. Visit us at Avantika Chowk, Rohini." />
-    <meta property="twitter:image" content="/modish-logo.png" />
+    <meta property="twitter:image" content="/modish-logo.webp" />
 
     <!-- JSON-LD Schema -->
     <script type="application/ld+json">
@@ -36,7 +50,7 @@
         "@context": "https://schema.org",
         "@type": "ClothingStore",
         "name": "Modish Wear",
-        "image": "https://modishwear.in/modish-logo.png",
+        "image": "https://modishwear.in/modish-logo.webp",
         "@id": "https://modishwear.in/",
         "url": "https://modishwear.in/",
         "telephone": "+917838582782",

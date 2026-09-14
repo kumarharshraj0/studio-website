@@ -8,21 +8,21 @@ import { useToast } from "@/components/ui/use-toast";
 
 export const studioBanners = [
   {
-    image: "/banners/hero-1.webp",
+    image: "/banners/hero-1-small.webp",
     title: "The Editorial Collection",
     subtitle: "Essence of Minimalism",
     align: "items-start",
     text: "text-left"
   },
   {
-    image: "/banners/hero-2.webp",
+    image: "/banners/hero-2-small.webp",
     title: "Urban Architecture",
     subtitle: "Streetwear Reimagined",
     align: "items-center",
     text: "text-center"
   },
   {
-    image: "/banners/hero-3.webp",
+    image: "/banners/hero-3-small.webp",
     title: "Seasonal Narrative",
     subtitle: "Tropical Escape 2024",
     align: "items-end",
@@ -98,6 +98,7 @@ export function useHome() {
     currentSlide, setCurrentSlide,
     openDetailsDialog, setOpenDetailsDialog,
     productList, productDetails,
+    featureImageList,
     offerScrollRef, collectionScrollRef, brandScrollRef,
     handleGetProductDetails, handleAddtoCart, scroll,
     navigate

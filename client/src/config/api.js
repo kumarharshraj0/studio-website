@@ -1,1 +1,3 @@
-export const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+// Setting BASE_URL to empty forces axios to make requests to the current domain (e.g., /api/...)
+// This hides the actual backend URL from the browser's Network tab.
+export const BASE_URL = "";

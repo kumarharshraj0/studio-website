@@ -1,94 +1,134 @@
-import React from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import { Button } from "@/components/ui/button";
-import { ChevronRight } from "lucide-react";
-import { studioBanners } from "@/hooks/use-home";
-import { optimizeImageUrl } from "@/lib/utils";
+import { memo, useState, useEffect } from 'react';
+import AnimatedHeading from '../common/animated-heading';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 
+function HeroBanner({ featureImageList, currentSlide = 0, setCurrentSlide, navigate }) {
+  const [imageLoaded, setImageLoaded] = useState(false);
 
-const HeroBanner = React.memo(({ currentSlide, setCurrentSlide, navigate }) => {
+  const defaultTitles = [
+    { preTitle: 'STREETWEAR REIMAGINED', title: 'Urban Architecture', cta: 'Explore Collection' },
+    { preTitle: 'EXCLUSIVE DESIGNS', title: 'Premium Comfort', cta: 'Explore Collection' },
+    { preTitle: 'SEASONAL PICKS', title: 'Summer Essentials', cta: 'Explore Collection' }
+  ];
+
+  const slides = featureImageList && featureImageList.length > 0
+    ? featureImageList.map((feature, idx) => ({
+        id: feature._id || idx,
+        image: feature.image,
+        preTitle: feature.preTitle || defaultTitles[idx % defaultTitles.length].preTitle,
+        title: feature.title || defaultTitles[idx % defaultTitles.length].title,
+        cta: feature.cta || defaultTitles[idx % defaultTitles.length].cta
+      }))
+    : [];
+
+  const handlePrevious = () => {
+    setCurrentSlide((prev) => (prev === 0 ? slides.length - 1 : prev - 1));
+  };
+
+  const handleNext = () => {
+    setCurrentSlide((prev) => (prev === slides.length - 1 ? 0 : prev + 1));
+  };
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentSlide((prev) => (prev === slides.length - 1 ? 0 : prev + 1));
+    }, 5000);
+    return () => clearInterval(timer);
+  }, [setCurrentSlide]);
+
+  const getOptimizedImage = (url, width) => {
+    if (!url) return '';
+    const secureUrl = url.replace('http://', 'https://');
+    if (secureUrl.includes('unsplash.com')) {
+      // Ensure we use the requested width, and add webp/auto formatting
+      return secureUrl.replace(/w=\d+/, `w=${width}`).replace(/q=\d+/, 'q=60').includes('fm=webp') 
+        ? secureUrl.replace(/w=\d+/, `w=${width}`).replace(/q=\d+/, 'q=60') 
+        : `${secureUrl}&fm=webp&q=60&w=${width}`;
+    }
+    if (secureUrl.includes('cloudinary.com')) {
+      // Add auto format, auto quality, and width to Cloudinary URLs
+      if (!secureUrl.includes('/upload/q_auto')) {
+        return secureUrl.replace('/upload/', `/upload/f_auto,q_auto,w_${width}/`);
+      }
+    }
+    return secureUrl;
+  };
+
+  if (slides.length === 0) return null;
+
+  const slide = slides[currentSlide];
+  if (!slide) return null;
+
   return (
-    <section className="relative w-full bg-white pt-28 pb-4 md:pt-32 md:pb-6 px-4 md:px-8 lg:px-16 overflow-hidden">
-      <div className="relative w-full h-[280px] md:h-[600px] lg:h-[82vh] rounded-[2rem] md:rounded-[4rem] overflow-hidden shadow-[0_40px_100px_-20px_rgba(0,0,0,0.3)] group bg-[#0A0A0A]">
-        <AnimatePresence mode="wait">
-          {studioBanners?.map((slide, index) => index === currentSlide && (
-            <motion.div 
-              key={index} 
-              initial={{ opacity: 0, scale: 1.05 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute inset-0"
-            >
-              <img 
-                src={optimizeImageUrl(slide.image, 800)} 
-                className="w-full h-full object-cover brightness-90 transition-transform duration-1000 group-hover:scale-105" 
-                alt="Hero Banner" 
-                fetchpriority={index === 0 ? "high" : "auto"}
-                loading={index === 0 ? "eager" : "lazy"}
-                width={1920}
-                height={1080}
-              />
+    <div className="px-3 sm:px-6 md:px-10 lg:px-16 pt-1 pb-3 md:pb-6 w-full animate-slide-up">
+      <div className="relative w-full h-[380px] sm:h-[450px] md:h-[550px] rounded-[2rem] md:rounded-[3rem] overflow-hidden bg-gray-900 shadow-2xl">
+        {/* Image */}
+        <img
+          src={getOptimizedImage(slide.image, 800)}
+          srcSet={`${getOptimizedImage(slide.image, 600)} 600w, ${getOptimizedImage(slide.image, 1200)} 1200w`}
+          sizes="(max-width: 600px) 600px, 1200px"
+          alt={slide.title}
+          className="w-full h-full object-cover opacity-80"
+          onLoad={() => setImageLoaded(true)}
+          fetchpriority="high"
+          loading="eager"
+          decoding="async"
+        />
 
-              <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-transparent to-black/20" />
-              
-              <div className={`absolute inset-0 container mx-auto px-6 md:px-20 flex flex-col justify-center ${slide.align}`}>
-                <div className={`max-w-3xl space-y-4 md:space-y-6 ${slide.text}`}>
-                  <div className="overflow-hidden">
-                    <motion.p 
-                      initial={{ opacity: 0, y: "100%" }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: 0.5, duration: 0.8 }}
-                      className="text-[9px] md:text-[11px] font-bold text-white/70 uppercase tracking-[0.4em] md:tracking-[0.5em]"
-                    >
-                      {slide.subtitle}
-                    </motion.p>
-                  </div>
-                  <div className="overflow-hidden">
-                    <motion.h1 
-                      initial={{ opacity: 0, y: "100%" }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ delay: 0.7, duration: 1 }}
-                      className="text-3xl md:text-7xl font-outfit text-white font-normal tracking-tighter leading-[0.95]"
-                    >
-                      {slide.title.split(' ').map((word, i) => (
-                        <span key={i} className={i === 0 ? "block opacity-60" : "block font-medium"}>{word} </span>
-                      ))}
-                    </motion.h1>
-                  </div>
-                  <motion.div 
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: 1, duration: 0.8 }}
-                    className="pt-2 md:pt-4"
-                  >
-                    <Button 
-                      onClick={() => navigate('/listing')} 
-                      className="h-10 md:h-14 px-8 md:px-10 rounded-full bg-white/10 backdrop-blur-xl border border-white/20 text-white font-semibold uppercase text-[8px] md:text-[9px] tracking-[0.2em] md:tracking-[0.3em] hover:bg-white hover:text-black transition-all shadow-2xl group"
-                    >
-                      Explore Collection <ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-                    </Button>
-                  </motion.div>
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </AnimatePresence>
+        {/* Gradient Overlay for better text readability */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/50 to-black/70" />
 
-        <div className="absolute bottom-8 md:bottom-12 left-1/2 -translate-x-1/2 flex gap-3 z-20">
-          {studioBanners.map((_, idx) => (
-            <div 
-              key={idx} 
+        {/* Content */}
+        <div className="absolute inset-0 flex flex-col items-center justify-center text-white text-center px-4 z-10">
+          <p className="text-[10px] md:text-xs font-bold tracking-[0.4em] uppercase mb-4 animate-slide-down text-white drop-shadow-md">
+            {slide.preTitle}
+          </p>
+          <AnimatedHeading 
+            as="h1" 
+            text={slide.title} 
+            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-medium mb-10 tracking-tight drop-shadow-lg" 
+          />
+          <button
+            onClick={() => navigate('/listing')}
+            className="px-6 py-3 md:px-8 md:py-3.5 bg-black/40 backdrop-blur-md border border-white/20 text-white text-[10px] md:text-xs font-bold tracking-[0.2em] uppercase rounded-full hover:bg-black/60 transition-all duration-300 animate-scale-in flex items-center gap-2"
+          >
+            {slide.cta} <ChevronRight className="w-3.5 h-3.5" />
+          </button>
+        </div>
+
+        {/* Navigation Buttons (Hidden on mobile for cleaner look) */}
+        <button
+          onClick={handlePrevious}
+          className="absolute left-6 top-1/2 -translate-y-1/2 z-20 bg-black/30 hover:bg-black/50 border border-white/20 backdrop-blur-sm text-white p-3 rounded-full transition-colors hidden md:block"
+          aria-label="Previous slide"
+        >
+          <ChevronLeft size={24} />
+        </button>
+
+        <button
+          onClick={handleNext}
+          className="absolute right-6 top-1/2 -translate-y-1/2 z-20 bg-black/30 hover:bg-black/50 border border-white/20 backdrop-blur-sm text-white p-3 rounded-full transition-colors hidden md:block"
+          aria-label="Next slide"
+        >
+          <ChevronRight size={24} />
+        </button>
+
+        {/* Dashes Navigation */}
+        <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-3 z-20">
+          {slides.map((_, idx) => (
+            <button
+              key={idx}
               onClick={() => setCurrentSlide(idx)}
-              className={`h-1 transition-all duration-500 cursor-pointer rounded-full ${idx === currentSlide ? "w-8 md:w-12 bg-white" : "w-4 md:w-6 bg-white/30 hover:bg-white/50"}`} 
+              className={`h-[3px] rounded-full transition-all duration-300 ${
+                idx === currentSlide ? 'w-8 md:w-12 bg-white' : 'w-4 md:w-6 bg-white/30 hover:bg-white/60'
+              }`}
+              aria-label={`Go to slide ${idx + 1}`}
             />
           ))}
         </div>
       </div>
-    </section>
+    </div>
   );
-});
+}
 
-export default HeroBanner;
+export default memo(HeroBanner);

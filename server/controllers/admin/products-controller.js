@@ -25,6 +25,7 @@ const addProduct = async (req, res) => {
   try {
     const {
       image,
+      images,
       title,
       description,
       category,
@@ -33,12 +34,15 @@ const addProduct = async (req, res) => {
       salePrice,
       totalStock,
       averageReview,
+      colors,
+      sizes,
     } = req.body;
 
     console.log(averageReview, "averageReview");
 
     const newlyCreatedProduct = new Product({
       image,
+      images,
       title,
       description,
       category,
@@ -47,6 +51,8 @@ const addProduct = async (req, res) => {
       salePrice,
       totalStock,
       averageReview,
+      colors,
+      sizes,
     });
 
     await newlyCreatedProduct.save();
@@ -87,6 +93,7 @@ const editProduct = async (req, res) => {
     const { id } = req.params;
     const {
       image,
+      images,
       title,
       description,
       category,
@@ -95,6 +102,8 @@ const editProduct = async (req, res) => {
       salePrice,
       totalStock,
       averageReview,
+      colors,
+      sizes,
     } = req.body;
 
     let findProduct = await Product.findById(id);
@@ -114,6 +123,9 @@ const editProduct = async (req, res) => {
     findProduct.totalStock = totalStock || findProduct.totalStock;
     findProduct.image = image || findProduct.image;
     findProduct.averageReview = averageReview || findProduct.averageReview;
+    findProduct.images = images || findProduct.images;
+    findProduct.colors = colors || findProduct.colors;
+    findProduct.sizes = sizes || findProduct.sizes;
 
     await findProduct.save();
     res.status(200).json({
